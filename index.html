@@ -1,0 +1,1218 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>12A4 • Ôn Tập Lịch Sử 12 – Cuối Học Kì I</title>
+  <style>
+    :root {
+      --bg: #f5f7fa;
+      --surface: #ffffff;
+      --surface-2: #f8fafc;
+      --text: #1e293b;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+      --brand-red: #b91c1c;
+      --brand-red-hover: #991b1b;
+      --tsa-blue: #1d4ed8;
+      --success: #16a34a;
+      --success-soft: #dcfce7;
+      --danger: #dc2626;
+      --danger-soft: #fee2e2;
+      --warning: #f59e0b;
+      --warning-soft: #fef3c7;
+      --shadow: 0 1px 4px rgba(15, 23, 42, 0.07);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      min-height: 100vh;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .brand-left { display: flex; align-items: center; gap: 12px; }
+    .class-logo { width: 40px; height: 40px; flex-shrink: 0; display: block; }
+    .brand-code {
+      font-size: 24px; font-weight: 800; color: #c81e3a;
+      letter-spacing: -0.5px; line-height: 1;
+    }
+    .exam-title {
+      font-size: 15px; font-weight: 700; color: var(--text);
+      padding-left: 12px; border-left: 1px solid var(--border);
+    }
+
+    .top-tools { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .tool-btn {
+      padding: 6px 12px; border-radius: 8px; border: 1px solid var(--border);
+      background: var(--surface); color: var(--text);
+      font-size: 12.5px; font-weight: 600; cursor: pointer; transition: all 0.15s;
+    }
+    .tool-btn:hover { border-color: var(--tsa-blue); color: var(--tsa-blue); }
+    .tool-btn.active { background: #eff6ff; border-color: var(--tsa-blue); color: var(--tsa-blue); }
+
+    .workspace {
+      max-width: 1400px; margin: 0 auto; padding: 20px 24px 60px;
+      display: grid; grid-template-columns: 1fr 340px; gap: 24px; align-items: start;
+    }
+
+    .filter-bar {
+      display: flex; flex-wrap: wrap; align-items: center;
+      justify-content: space-between; gap: 10px; margin-bottom: 14px;
+    }
+    .filter-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+    .search-input {
+      padding: 7px 12px; border-radius: 8px; border: 1px solid var(--border);
+      background: var(--surface); font-size: 13px; min-width: 220px; outline: none;
+    }
+    .search-input:focus { border-color: var(--tsa-blue); }
+
+    .result-banner {
+      display: none; background: #f0fdf4; border: 1px solid #86efac;
+      border-radius: 12px; padding: 14px 18px; margin-bottom: 16px;
+      align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+    }
+    .result-banner.show { display: flex; }
+
+    .q-list { display: flex; flex-direction: column; gap: 16px; }
+
+    .q-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 14px; padding: 20px 22px; box-shadow: var(--shadow);
+      scroll-margin-top: 76px;
+    }
+    .q-top { display: flex; align-items: flex-start; gap: 14px; margin-bottom: 14px; }
+    .q-num-circle {
+      width: 34px; height: 34px; border-radius: 50%;
+      background: #eef2f6; color: var(--text);
+      font-size: 14px; font-weight: 700; display: grid; place-items: center; flex-shrink: 0;
+    }
+    .q-num-circle.p2 { background: #fef3c7; color: #b45309; }
+    .q-body { flex: 1; min-width: 0; }
+    .q-meta { font-size: 11.5px; font-weight: 600; color: var(--text-muted); margin-bottom: 4px; }
+    .q-text { font-size: 15px; font-weight: 500; color: var(--text); white-space: pre-line; }
+    .bookmark-btn {
+      width: 34px; height: 34px; border-radius: 50%;
+      border: 1px solid var(--border); background: var(--surface);
+      color: var(--text-muted); display: grid; place-items: center; cursor: pointer; flex-shrink: 0;
+    }
+    .bookmark-btn.active { border-color: var(--warning); background: var(--warning-soft); color: #d97706; }
+
+    .q-media {
+      margin: 10px 0 14px 48px;
+      padding: 12px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow-x: auto;
+    }
+    .q-media table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+    .q-media th, .q-media td { border: 1px solid var(--border); padding: 8px 10px; text-align: left; }
+    .q-media th { background: #eef2f6; font-weight: 700; }
+
+    .opts-wrap { margin-left: 48px; display: grid; gap: 8px; }
+    .opt-item {
+      display: flex; align-items: flex-start; gap: 10px; width: 100%; text-align: left;
+      padding: 10px 14px; border-radius: 10px; border: 1px solid var(--border);
+      background: var(--surface-2); color: var(--text); font-size: 14px;
+      cursor: pointer; transition: all 0.14s;
+    }
+    .opt-item:hover { border-color: var(--tsa-blue); background: #eff6ff; }
+    .opt-letter {
+      width: 24px; height: 24px; border-radius: 50%;
+      background: var(--surface); border: 1px solid var(--border);
+      font-weight: 700; font-size: 12.5px; display: grid; place-items: center; flex-shrink: 0;
+    }
+    .opt-item.selected { border-color: var(--tsa-blue); background: #eff6ff; }
+    .opt-item.selected .opt-letter { background: var(--tsa-blue); color: #fff; border-color: var(--tsa-blue); }
+    .opt-item.correct { border-color: var(--success); background: var(--success-soft); }
+    .opt-item.correct .opt-letter { background: var(--success); color: #fff; border-color: var(--success); }
+    .opt-item.wrong { border-color: var(--danger); background: var(--danger-soft); }
+    .opt-item.wrong .opt-letter { background: var(--danger); color: #fff; border-color: var(--danger); }
+
+    .tf-table-wrap {
+      margin-left: 48px; border: 1px solid var(--border);
+      border-radius: 10px; overflow: hidden;
+    }
+    .tf-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    .tf-table th {
+      background: #f8fafc; font-weight: 600; color: var(--text);
+      padding: 10px 12px; border-bottom: 1px solid var(--border);
+      border-left: 1px solid var(--border); text-align: center; width: 74px;
+    }
+    .tf-table th:first-child { text-align: left; width: auto; border-left: none; }
+    .tf-table td {
+      padding: 12px 14px; border-bottom: 1px solid var(--border);
+      border-left: 1px solid var(--border); vertical-align: middle;
+    }
+    .tf-table td:first-child { border-left: none; }
+    .tf-table tr:last-child td { border-bottom: none; }
+    .tf-table td.tf-cell { text-align: center; }
+
+    .tf-radio {
+      width: 22px; height: 22px; border-radius: 50%;
+      border: 2px solid #cbd5e1; background: #e2e8f0;
+      cursor: pointer; display: inline-grid; place-items: center; transition: all 0.14s;
+    }
+    .tf-radio:hover { border-color: var(--tsa-blue); }
+    .tf-radio.selected { background: var(--tsa-blue); border-color: var(--tsa-blue); box-shadow: inset 0 0 0 4px #fff; }
+    .tf-radio.ans-true { background: var(--success); border-color: var(--success); box-shadow: inset 0 0 0 4px #fff; }
+    .tf-radio.ans-false { background: var(--danger); border-color: var(--danger); box-shadow: inset 0 0 0 4px #fff; }
+    .tf-table tr.row-correct td { background: #f0fdf4; }
+    .tf-table tr.row-wrong td { background: #fef2f2; }
+
+    .explain-box {
+      margin: 12px 0 0 48px; padding: 10px 14px; border-radius: 8px;
+      background: #f0fdf4; border-left: 4px solid var(--success);
+      font-size: 13.5px; display: none;
+    }
+    .explain-box.show { display: block; }
+    .explain-box strong { color: var(--success); }
+
+    .right-panel {
+      position: sticky; top: 76px; background: var(--surface);
+      border: 1px solid var(--border); border-radius: 14px; padding: 18px;
+      box-shadow: var(--shadow); display: flex; flex-direction: column;
+      max-height: calc(100vh - 96px);
+    }
+    .panel-scroll { overflow-y: auto; padding-right: 4px; flex: 1; }
+    .panel-title { font-size: 15px; font-weight: 700; margin-bottom: 10px; }
+    .student-row {
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 13px; margin-bottom: 14px;
+    }
+    .student-row span:first-child { color: var(--text-muted); }
+    .student-name {
+      font-weight: 700; border: none; background: transparent;
+      text-align: right; color: var(--text); font-size: 13px; width: 160px; outline: none;
+    }
+    .student-name:focus { border-bottom: 1px dashed var(--tsa-blue); }
+
+    .timer-submit-row { display: flex; align-items: center; gap: 10px; margin-bottom: 16px; }
+    .timer-box {
+      flex: 1; display: flex; align-items: center; justify-content: space-between;
+      padding: 8px 12px; border: 1px solid var(--border); border-radius: 10px;
+      background: var(--surface-2);
+    }
+    .timer-lbl { font-size: 11px; color: var(--text-muted); }
+    .timer-val { font-size: 18px; font-weight: 800; font-variant-numeric: tabular-nums; }
+    .btn-submit {
+      padding: 10px 18px; border-radius: 10px; border: none;
+      background: var(--brand-red); color: #fff; font-size: 14px;
+      font-weight: 700; cursor: pointer; white-space: nowrap;
+    }
+    .btn-submit:hover { background: var(--brand-red-hover); }
+
+    .legend-row {
+      display: flex; align-items: center; gap: 8px;
+      font-size: 12.5px; color: var(--text-muted); margin-bottom: 14px;
+    }
+    .dot-sample {
+      width: 26px; height: 26px; border-radius: 50%;
+      display: grid; place-items: center; font-size: 11.5px; font-weight: 700;
+    }
+    .dot-sample.total { background: #f1f5f9; color: var(--text); }
+    .dot-sample.done { background: var(--tsa-blue); color: #fff; }
+    .dot-sample.flag { background: #fff; border: 2px solid var(--warning); color: var(--text); }
+
+    .nav-group-lbl {
+      font-size: 11.5px; font-weight: 700; color: var(--text-muted);
+      margin: 10px 0 8px; text-transform: uppercase;
+    }
+    .nav-grid { display: grid; grid-template-columns: repeat(8, 1fr); gap: 6px; margin-bottom: 10px; }
+    .nav-dot {
+      width: 30px; height: 30px; border-radius: 50%;
+      border: 1px solid transparent; background: #f1f5f9; color: var(--text);
+      font-size: 12px; font-weight: 600; cursor: pointer; display: grid; place-items: center;
+    }
+    .nav-dot:hover { border-color: var(--tsa-blue); }
+    .nav-dot.done { background: var(--tsa-blue); color: #fff; }
+    .nav-dot.correct { background: var(--success); color: #fff; }
+    .nav-dot.wrong { background: var(--danger); color: #fff; }
+    .nav-dot.flagged { box-shadow: 0 0 0 2px var(--warning); }
+
+    .panel-footer { border-top: 1px solid var(--border); padding-top: 12px; margin-top: 10px; }
+    .done-row { display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 6px; }
+    .done-row strong { font-weight: 700; }
+    .prog-track { height: 6px; background: #e2e8f0; border-radius: 99px; overflow: hidden; margin-bottom: 4px; }
+    .prog-fill { height: 100%; width: 0%; background: var(--tsa-blue); transition: width 0.25s; }
+    .prog-pct { text-align: right; font-size: 11.5px; color: var(--text-muted); margin-bottom: 8px; }
+    .status-online { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--text-muted); }
+    .status-dot { width: 9px; height: 9px; border-radius: 50%; background: #22c55e; }
+
+    @media (max-width: 980px) {
+      .workspace { grid-template-columns: 1fr; padding: 14px; }
+      .right-panel { position: static; max-height: none; order: -1; }
+      .opts-wrap, .tf-table-wrap, .q-media, .explain-box { margin-left: 0; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand-left">
+      <svg class="class-logo" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-label="Logo lớp 12A4">
+        <circle cx="50" cy="54" r="42" fill="#fce7f3" stroke="#db2777" stroke-width="2.5"/>
+        <circle cx="50" cy="54" r="38" fill="none" stroke="#f472b6" stroke-width="1"/>
+        <path d="M50 15 C40 4, 24 6, 26 16 C27 23, 42 20, 50 16 C58 20, 73 23, 74 16 C76 6, 60 4, 50 15 Z" fill="#be185d"/>
+        <path d="M46 17 L34 27 L41 28 L49 19 Z" fill="#9d174d"/>
+        <path d="M54 17 L66 27 L59 28 L51 19 Z" fill="#9d174d"/>
+        <circle cx="50" cy="16" r="4.5" fill="#db2777"/>
+        <text x="50" y="53" text-anchor="middle" font-family="Arial, sans-serif" font-weight="900" font-size="22" fill="#9d174d">12A4</text>
+        <rect x="22" y="58" width="56" height="11" rx="5.5" fill="none" stroke="#be185d" stroke-width="0.9"/>
+        <text x="50" y="66" text-anchor="middle" font-family="Arial, sans-serif" font-weight="700" font-size="6.8" fill="#be185d">2024 - 2027</text>
+        <text x="50" y="80" text-anchor="middle" font-family="Arial, sans-serif" font-weight="700" font-size="7" fill="#9d174d">LỊCH SỬ 12</text>
+      </svg>
+      <span class="brand-code">12A4</span>
+      <span class="exam-title">Lịch sử 12 – Đề cương ôn tập cuối học kì I (2026–2027)</span>
+    </div>
+
+    <div class="top-tools">
+      <button class="tool-btn active" id="btnModeStudy">Ôn tập (Hiện đáp án ngay)</button>
+      <button class="tool-btn" id="btnModeExam">Thi thử</button>
+      <button class="tool-btn" id="btnShowAll">Hiện tất cả đáp án</button>
+      <button class="tool-btn" id="btnReset">Làm lại</button>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <section>
+      <div class="result-banner" id="resultBanner">
+        <div>
+          <div style="font-size:18px;font-weight:800;color:#15803d;" id="resultScoreText">Kết quả: 0/86</div>
+          <div style="font-size:13px;color:#166534;" id="resultSubText"></div>
+        </div>
+        <button class="tool-btn" onclick="setFilter('wrong')">Xem các câu sai</button>
+      </div>
+
+      <div class="filter-bar">
+        <div class="filter-pills" id="filterTabs">
+          <button class="tool-btn active" data-filter="all">Tất cả (86)</button>
+          <button class="tool-btn" data-filter="part1">Trắc nghiệm (74)</button>
+          <button class="tool-btn" data-filter="part2">Đúng / Sai (12)</button>
+          <button class="tool-btn" data-filter="todo">Chưa làm</button>
+          <button class="tool-btn" data-filter="wrong">Làm sai</button>
+          <button class="tool-btn" data-filter="flagged">Đánh dấu</button>
+        </div>
+        <input type="text" class="search-input" id="searchInput" placeholder="Tìm câu hỏi, sự kiện, năm..." />
+      </div>
+
+      <div class="q-list" id="questionList"></div>
+    </section>
+
+    <aside class="right-panel">
+      <div class="panel-scroll">
+        <div class="panel-title">Thông tin thí sinh</div>
+        <div class="student-row">
+          <span>Họ tên</span>
+          <input type="text" class="student-name" id="studentName" value="THÀNH VIÊN 12A4" title="Bấm để đổi tên" />
+        </div>
+
+        <div class="timer-submit-row">
+          <div class="timer-box">
+            <span class="timer-lbl">Thời gian còn lại</span>
+            <span class="timer-val" id="timerVal">60:00</span>
+          </div>
+          <button class="btn-submit" id="btnSubmit">Nộp bài</button>
+        </div>
+
+        <div class="legend-row">
+          <span>Chỉ thị màu sắc:</span>
+          <span class="dot-sample total" id="legTotal">86</span>
+          <span class="dot-sample done" id="legDone">0</span>
+          <span class="dot-sample flag" id="legFlag">0</span>
+        </div>
+
+        <div class="nav-group-lbl">Phần I – Trắc nghiệm (1 – 74)</div>
+        <div class="nav-grid" id="navPart1"></div>
+
+        <div class="nav-group-lbl">Phần II – Đúng / Sai (1 – 12)</div>
+        <div class="nav-grid" id="navPart2"></div>
+      </div>
+
+      <div class="panel-footer">
+        <div class="done-row">
+          <span>Bạn đã hoàn thành</span>
+          <strong id="doneCounter">0/86 câu</strong>
+        </div>
+        <div class="prog-track"><div class="prog-fill" id="progFill"></div></div>
+        <div class="prog-pct" id="progPct">0%</div>
+        <div class="status-online"><span class="status-dot"></span> Đã kết nối máy chủ ôn tập 12A4</div>
+      </div>
+    </aside>
+  </main>
+
+  <script>
+const MEDIA = {
+  table23: `<table>
+    <thead>
+      <tr><th style="width:28%">Những thắng lợi tiêu biểu</th><th>Nội dung chính</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Cuộc chiến đấu ở các đô thị Bắc VT 16</td><td>Diễn ra từ ngày 19 – 12 – 1946 đến 17 – 2 – 1947 ở các đô thị như: Nam Định, Vinh, ... Đặc biệt, ở Hà Nội, các trận đánh ác liệt đã diễn ra tại khu vực Bắc Bộ Phủ, Bưu điện Bờ Hồ, ga Hàng Cỏ, phố Khâm Thiên,..</td></tr>
+      <tr><td>Chiến dịch Việt Bắc 1947</td><td>Diễn ra từ tháng 10 đến tháng 12 – 1947 khi thực dân Pháp mở cuộc tấn công lên Việt Bắc. Quân đội Việt Nam chủ động bao vây, tiến công đẩy lùi quân Pháp khỏi một số vị trí quan trọng: Chợ Đồn, Chợ Rã, Đoan Hùng...</td></tr>
+      <tr><td>Chiến dịch Biên Giới 1950</td><td>Diễn ra từ tháng 9 đến tháng 10 – 1950 ở khu vực biên giới Việt – Trung. Quân đội Việt Nam tấn công cứ điểm Đông Khê, mai phục, chặn đánh quân Pháp ở nhiều nơi trên Đường số 4, buộc chúng phải rút chạy.</td></tr>
+    </tbody>
+  </table>`
+};
+
+const PART1 = [
+  // Lịch sử Thế giới (1 - 15)
+  { id: 1, topic: "Lịch sử Thế giới • Bài 2", text: "Mâu thuẫn Đông (XHCN) - Tây (TBCN) bắt đầu từ:", options: {
+    A: "tham vọng và âm mưu làm bá chủ thế giới của Liên Xô",
+    B: "tham vọng và âm mưu làm bá chủ thế giới của Mỹ.",
+    C: "âm mưu và thủ đoạn của các nước Đế quốc",
+    D: "sự đối đầu giữa các nước Đông Âu và Tây Âu."
+  }, ans: "B", explain: "Sau Chiến tranh thế giới thứ hai, Mỹ đề ra Chiến lược toàn cầu với tham vọng làm bá chủ thế giới, coi Liên Xô và phe XHCN là trở ngại lớn nhất." },
+  { id: 2, topic: "Lịch sử Thế giới • Bài 2", text: "Trật tự 2 cực Ianta tồn tại trong thời gian", options: {
+    A: "từ năm 1945 – đầu những năm 70 của thế kỷ XX",
+    B: "từ năm 1945 – 1989",
+    C: "từ năm 1947 – 1991",
+    D: "từ năm 1945 – 1991"
+  }, ans: "D", explain: "Trật tự 2 cực Ianta hình thành năm 1945 sau Hội nghị Ianta và sụp đổ hoàn toàn khi Liên Xô tan rã năm 1991." },
+  { id: 3, topic: "Lịch sử Thế giới • Bài 2", text: "Điền nội dung (A,B,C,D) vào dấu (…):\nChiến tranh lạnh là tình trạng đối đầu căng thẳng, cuộc chạy đua vũ trang giữa 2 phe ..., đứng đầu là Mỹ và Liên Xô.", options: {
+    A: "TBCN và XHCN", B: "Phong kiến và đế quốc", C: "Phong kiến với XHCN", D: "Đế quốc và đế quốc."
+  }, ans: "A", explain: "Chiến tranh lạnh là cuộc đối đầu căng thẳng giữa hai phe Tư bản chủ nghĩa (Mỹ đứng đầu) và Xã hội chủ nghĩa (Liên Xô đứng đầu)." },
+  { id: 4, topic: "Lịch sử Thế giới • Bài 2", text: "Trong các quyết định của Hội nghị Ianta, quyết định đưa đến sự phân chia hai cực trong quan hệ quốc tế là", options: {
+    A: "tiêu diệt tận gốc chủ nghĩa phát xít Đức và chủ nghĩa quân phiệt Nhật",
+    B: "Liên Xô tham gia chống Nhật ở Châu Á sau khi kết thúc chiến tranh ở châu Âu.",
+    C: "thành lập tổ chức Liên hợp quốc nhằm duy trì hòa bình, an ninh thế giới.",
+    D: "thoả thuận việc đóng quân, phân chia phạm vi ảnh hưởng ở châu Âu và châu Á."
+  }, ans: "D", explain: "Việc thỏa thuận đóng quân và phân chia phạm vi ảnh hưởng giữa các cường quốc (chủ yếu là Mỹ và Liên Xô) đã tạo nên cục diện hai cực." },
+  { id: 5, topic: "Lịch sử Thế giới • Bài 3", text: "Một trong những biểu tượng cho sự kết thúc của Chiến tranh lạnh là", options: {
+    A: "sự xuất hiện của xu thế toàn cầu hóa.",
+    B: "Bức tường Béc-lin sụp đổ (1989).",
+    C: "Mỹ sang thăm Liên Xô (1972).",
+    D: "Mỹ sang thăm Trung Quốc (1972)."
+  }, ans: "B", explain: "Sự kiện Bức tường Béc-lin sụp đổ tháng 11/1989 là một trong những biểu tượng rõ nét nhất cho sự kết thúc Chiến tranh lạnh." },
+  { id: 6, topic: "Lịch sử Thế giới • Bài 3", text: "Xét về bản chất, toàn cầu hóa là", options: {
+    A: "sự phát triển nhanh chóng của quan hệ thương mại giữa các quốc gia trên thế giới.",
+    B: "sự tăng cường sáp nhập và hợp nhất các công ti thành những tập đoàn lớn.",
+    C: "sự tăng lên mạnh mẽ những mối liên hệ, tác động, phụ thuộc lẫn nhau giữa các nước.",
+    D: "sự ra đời của các tổ chức liên kết kinh tế, thương mại, tài chính quốc tế và khu vực."
+  }, ans: "C", explain: "Về bản chất, toàn cầu hóa là quá trình tăng lên mạnh mẽ những mối liên hệ, tác động, phụ thuộc lẫn nhau giữa các quốc gia, khu vực." },
+  { id: 7, topic: "Lịch sử Thế giới • Bài 3", text: "Trong quan hệ quốc tế hiện nay, xu thế nào dưới đây được coi là nổi trội và tác động sâu sắc đến đường lối, chính sách đối ngoại của nước ta?", options: {
+    A: "Xu thế cạnh tranh gay gắt giữa các nước lớn.",
+    B: "Bất đồng giữa các nước ngày càng gia tăng.",
+    C: "Tranh chấp lãnh thổ ngày càng phổ biến.",
+    D: "Xu thế hòa bình, hợp tác và phát triển."
+  }, ans: "D", explain: "Hòa bình, hợp tác và phát triển là xu thế chủ đạo, nổi trội trong quan hệ quốc tế hiện nay." },
+  { id: 8, topic: "Lịch sử Thế giới • Bài 3", text: "Quan hệ quốc tế sau Chiến tranh lạnh, thế giới hình thành xu thế nào sau đây?", options: {
+    A: "Xu thế đa cực.", B: "Xu thế đơn cực.", C: "Xu thế hội nhập.", D: "Xu thế 2 cực."
+  }, ans: "A", explain: "Sau khi Trật tự hai cực sụp đổ, thế giới phát triển theo xu thế đa cực, nhiều trung tâm quyền lực." },
+  { id: 9, topic: "Lịch sử Thế giới • Bài 4", text: "Năm nước sáng lập ban đầu của tổ chức ASEAN là", options: {
+    A: "Inđônêxia, Malaixia, Campuchia, Thái Lan, Philippin.",
+    B: "Inđônêxia, Malaixia, Xingapo, Thái Lan, Philippin.",
+    C: "Việt Nam, Malaixia, Campuchia, Thái Lan, Philippin.",
+    D: "Brunây, Malaixia, Campuchia, Thái Lan, Philippin."
+  }, ans: "B", explain: "Ngày 8/8/1967, 5 nước Inđônêxia, Malaixia, Xingapo, Thái Lan và Philippin đã thành lập ASEAN tại Băng Cốc." },
+  { id: 10, topic: "Lịch sử Thế giới • Bài 4", text: "Đối với tổ chức ASEAN, ngày 28/7/1995 diễn ra sự kiện gì?", options: {
+    A: "Lào gia nhập ASEAN.", B: "Mianma gia nhập ASEAN.", C: "Việt Nam gia nhập ASEAN.", D: "Thái Lan gia nhập ASEAN."
+  }, ans: "C", explain: "Ngày 28/7/1995, Việt Nam chính thức trở thành thành viên thứ 7 của ASEAN." },
+  { id: 11, topic: "Lịch sử Thế giới • Bài 4", text: "Ngày 8-8-1967 tại Băng Cốc (Thái Lan) diễn ra sự kiện gì?", options: {
+    A: "Thông qua Tuyên bố về sự Hòa hợp ASEAN.",
+    B: "Công bố Hiến chương ASEAN.",
+    C: "Thành lập Khu vực Hòa bình, Tự do và Trung lập.",
+    D: "Thành lập Hiệp hội các quốc gia Đông Nam Á."
+  }, ans: "D", explain: "Ngày 8/8/1967, Tuyên bố Băng Cốc chính thức thành lập Hiệp hội các quốc gia Đông Nam Á (ASEAN)." },
+  { id: 12, topic: "Lịch sử Thế giới • Bài 5", text: "Tuyên bố tại Cu-la-lăm-pua ngày 31 - 12 - 2015 đã", options: {
+    A: "thông qua Hiến chương ASEAN.",
+    B: "chính thức thành lập Cộng đồng ASEAN.",
+    C: "quy định nguyên tắc hoạt động ASEAN.",
+    D: "mở rộng mục tiêu ASEAN về đối ngoại."
+  }, ans: "B", explain: "Từ ngày 31/12/2015, Cộng đồng ASEAN chính thức được thành lập theo Tuyên bố Kuala Lumpur." },
+  { id: 13, topic: "Lịch sử Thế giới • Bài 5", text: "Từ năm 2015 đến nay, cộng đồng ASEAN được thành lập và xây dựng với ba trụ cột là", options: {
+    A: "chính trị - an ninh, kinh tế, văn hóa - xã hội.",
+    B: "chính trị - quân sự - kinh tế, văn hóa.",
+    C: "kinh tế, văn hóa – xã hội - quân sự.",
+    D: "chính trị - an ninh quốc phòng - xã hội."
+  }, ans: "A", explain: "Ba trụ cột của Cộng đồng ASEAN là: Cộng đồng Chính trị - An ninh (APSC), Cộng đồng Kinh tế (AEC) và Cộng đồng Văn hóa - Xã hội (ASCC)." },
+  { id: 14, topic: "Lịch sử Thế giới • Bài 5", text: "Cộng đồng ASEAN đề ra mục tiêu nào sau đây?", options: {
+    A: "Hợp tác giữa các nước trên lĩnh vực quốc phòng.",
+    B: "Sử dụng, lưu thông đơn vị tiền tệ chung trong khu vực.",
+    C: "Xây dựng cộng đồng thịnh vượng, hoà bình khu vực.",
+    D: "Giải quyết các tranh chấp bằng biện pháp hoà bình."
+  }, ans: "C", explain: "Mục tiêu tổng quát của Cộng đồng ASEAN là xây dựng một cộng đồng thịnh vượng, hòa bình và gắn kết ở Đông Nam Á." },
+  { id: 15, topic: "Lịch sử Thế giới • Bài 5", text: "Mục tiêu xây dựng một cộng đồng thịnh vượng và hoà bình ở Đông Nam Á được thông qua tại", options: {
+    A: "Tuyên bố Băng Cốc (1967).", B: "Tầm nhìn ASEAN 2020.", C: "Tuyên bố Malina (1987).", D: "Tuyên bố Xingapo (1992)."
+  }, ans: "B", explain: "Văn kiện Tầm nhìn ASEAN 2020 (năm 1997) đã đề ra mục tiêu xây dựng một cộng đồng thịnh vượng và hòa bình ở Đông Nam Á." },
+
+  // Lịch sử Việt Nam - Bài 6 (16 - 25)
+  { id: 16, topic: "Lịch sử Việt Nam • Bài 6", text: "Trung ương Đảng và Tổng bộ Việt Minh thành lập Ủy ban Khởi nghĩa toàn quốc khi", options: {
+    A: "Nội các Nhật Bản thông qua các quyết định đầu hàng.",
+    B: "Đảng ta nhận được những thông tin về phát xít Nhật sắp đầu hàng.",
+    C: "Chính phủ thân Nhật Trần Trọng Kim bị khủng hoảng sâu sắc.",
+    D: "Phát xít Nhật chính thức đầu hàng đồng minh vô điều kiện."
+  }, ans: "B", explain: "Đêm 13/8/1945, ngay khi nhận được tin Nhật sắp đầu hàng Đồng minh, Trung ương Đảng và Tổng bộ Việt Minh lập tức thành lập Ủy ban Khởi nghĩa toàn quốc." },
+  { id: 17, topic: "Lịch sử Việt Nam • Bài 6", text: "Trong Tổng khởi nghĩa tháng Tám năm 1945, nhân dân ta đã giành chính quyền từ tay", options: {
+    A: "Thực dân Pháp.", B: "Triều Nguyễn.", C: "Chính phủ Trần Trọng Kim.", D: "Phát xít Nhật."
+  }, ans: "D", explain: "Sau sự kiện 9/3/1945 Nhật đảo chính Pháp, kẻ thù trực tiếp của nhân dân ta là phát xít Nhật và tay sai; nhân dân ta giành chính quyền từ tay phát xít Nhật." },
+  { id: 18, topic: "Lịch sử Việt Nam • Bài 6", text: "Trong Cách mạng tháng Tám năm 1945, khởi nghĩa tại các đô thị thắng lợi có ý nghĩa quyết định nhất vì đây là nơi", options: {
+    A: "tập trung các trung tâm chính trị, kinh tế của kẻ thù.",
+    B: "có nhiều thực dân, đế quốc.",
+    C: "có đông đảo quần chúng được giác ngộ.",
+    D: "đặt cơ quan đầu não chỉ huy của lực lượng cách mạng."
+  }, ans: "A", explain: "Đô thị (Hà Nội, Huế, Sài Gòn) là nơi đặt cơ quan đầu não, trung tâm chính trị, kinh tế của kẻ thù; thắng lợi ở đây làm tê liệt bộ máy cai trị của địch." },
+  { id: 19, topic: "Lịch sử Việt Nam • Bài 6", text: "Cách mạng tháng Tám 1945 của nhân dân ta diễn ra nhanh chóng và ít đổ máu là do", options: {
+    A: "Đảng ta chọn đúng thời cơ phát động khởi nghĩa.",
+    B: "Đảng đã có sự chuyển hướng chiến lược kịp thời.",
+    C: "Chúng ta đã chuẩn bị đầy đủ lực lượng chính trị và lực lượng vũ trang.",
+    D: "Quân Đồng minh tiến công mạnh vào quân Nhật ở châu Á."
+  }, ans: "A", explain: "Nhờ chớp đúng thời cơ 'ngàn năm có một' khi Nhật đầu hàng Đồng minh và quân Đồng minh chưa kịp kéo vào Đông Dương." },
+  { id: 20, topic: "Lịch sử Việt Nam • Bài 6", text: "Thời cơ Cách mạng tháng Tám năm 1945 được Đảng ta xác định trong khoảng thời gian nào?", options: {
+    A: "Ngay sau khi quân Đồng minh đánh bại phe phát xít.",
+    B: "Ngay sau khi phát xít Nhật đầu hàng Đồng minh",
+    C: "Ngay sau sự kiện Nhật đảo chính Pháp",
+    D: "Ngay sau khi Nhật đầu hàng Đồng minh đến trước khi quân Đồng minh vào nước ta."
+  }, ans: "D", explain: "Thời cơ tồn tại từ lúc Nhật tuyên bố đầu hàng Đồng minh (15/8/1945) đến trước khi quân Đồng minh vào Đông Dương giải giáp quân Nhật." },
+  { id: 21, topic: "Lịch sử Việt Nam • Bài 6", text: "Các tỉnh nào sau đây là những địa phương giành chính quyền sớm nhất vào ngày 18-8-1945 ở Việt Nam?", options: {
+    A: "Bắc Giang, Thanh Hóa, Tuyên Quang, Quảng Nam.",
+    B: "Bắc Giang, Hải Dương, Hà Tĩnh, Quảng Nam.",
+    C: "Sài Gòn, Hà Tĩnh, Hưng Yên, Bến Tre.",
+    D: "Hà Nội, Bắc Ninh, Hòa Bình, Nam Định."
+  }, ans: "B", explain: "4 tỉnh giành chính quyền ở tỉnh lị sớm nhất trong cả nước ngày 18/8/1945 là Bắc Giang, Hải Dương, Hà Tĩnh, Quảng Nam." },
+  { id: 22, topic: "Lịch sử Việt Nam • Bài 6", text: "Ý nghĩa quan trọng nhất của Cách mạng tháng Tám năm 1945 là", options: {
+    A: "có ảnh hưởng trực tiếp và to lớn đến cách mạng Lào và Campuchia.",
+    B: "góp phần làm suy yếu chủ nghĩa đế quốc.",
+    C: "mở đầu kỉ nguyên mới trong lịch sử dân tộc ta.",
+    D: "đưa Đảng Cộng sản Đông Dương trở thành Đảng cầm quyền."
+  }, ans: "C", explain: "Cách mạng tháng Tám năm 1945 mở ra bước ngoặt vĩ đại, mở đầu kỉ nguyên mới của dân tộc: kỉ nguyên độc lập, tự do." },
+  { id: 23, topic: "Lịch sử Việt Nam • Bài 6", text: "Nội dung nào sau đây phản ánh đúng tiến trình khởi nghĩa giành chính quyền của nhân dân Việt Nam trong năm 1945?", options: {
+    A: "Giành chính quyền đồng thời ở cả hai địa bàn nông thôn và thành thị.",
+    B: "Giành chính quyền ở từng bộ phận, tiến lên giành chính quyền trên toàn quốc.",
+    C: "Giành chính quyền ở các vùng nông thôn rồi tiến vào thành thị.",
+    D: "Giành chính quyền ở các đô thị lớn rồi tỏa về các vùng nông thôn."
+  }, ans: "B", explain: "Khởi nghĩa diễn ra từ khởi nghĩa từng phần ở các địa phương tiến lên Tổng khởi nghĩa giành chính quyền trên toàn quốc." },
+  { id: 24, topic: "Lịch sử Việt Nam • Bài 6", text: "Đại hội Quốc dân họp ở Tân Trào (từ ngày 16-17/8/1945) đã", options: {
+    A: "thành lập Ủy ban khởi nghĩa toàn quốc.",
+    B: "phát động Tổng khởi nghĩa trong cả nước.",
+    C: "cử ra Ủy ban Dân tộc giải phóng Việt Nam.",
+    D: "phối hợp với Đồng minh chống phát xít."
+  }, ans: "C", explain: "Đại hội Quốc dân Tân Trào (16–17/8/1945) tán thành chủ trương Tổng khởi nghĩa, thông qua 10 chính sách của Việt Minh và cử ra Ủy ban Dân tộc giải phóng Việt Nam do Hồ Chí Minh làm Chủ tịch." },
+  { id: 25, topic: "Lịch sử Việt Nam • Bài 6", text: "Một trong những bài học kinh nghiệm rút ra từ thắng lợi của Cách mạng tháng Tám năm 1945, có thể vận dụng trong sự nghiệp xây dựng và bảo vệ Tổ quốc Việt Nam hiện nay là", options: {
+    A: "tập trung xây dựng lực lượng an ninh là nhiệm vụ hàng đầu.",
+    B: "xây dựng và phát huy sức mạnh khối đại đoàn kết dân tộc.",
+    C: "đẩy mạnh sự nghiệp kháng chiến và xây dựng hậu phương.",
+    D: "tăng cường liên minh chiến đấu giữa ba nước Đông Dương."
+  }, ans: "B", explain: "Bài học về xây dựng và phát huy sức mạnh khối đại đoàn kết toàn dân tộc luôn có giá trị thực tiễn sâu sắc trong xây dựng và bảo vệ Tổ quốc hiện nay." },
+
+  // Lịch sử Việt Nam - Bài 7 (26 - 35)
+  { id: 26, topic: "Lịch sử Việt Nam • Bài 7", text: "Cuộc tiến công chiến lược Đông Xuân 1953 - 1954 của quân dân Việt Nam kết thúc thắng lợi có ý nghĩa", options: {
+    A: "quyết định buộc Pháp kí Hiệp định Giơnevơ.",
+    B: "đập tan hoàn toàn ý chí xâm lược của Pháp.",
+    C: "bước đầu làm phá sản kế hoạch Nava của Pháp.",
+    D: "làm phá sản hoàn toàn kế hoạch Nava của Pháp."
+  }, ans: "C", explain: "Tiến công chiến lược Đông Xuân 1953–1954 làm phân tán lực lượng cơ động của địch, bước đầu làm phá sản kế hoạch Nava." },
+  { id: 27, topic: "Lịch sử Việt Nam • Bài 7", text: "Ngày 16/5/1955, toán lính Pháp cuối cùng rút khỏi đảo Cát Bà (Hải Phòng), đã đánh dấu bước ngoặt gì ở miền Bắc Việt Nam?", options: {
+    A: "Miền Bắc chuyển sang cách mạng XHCN.",
+    B: "Miền Bắc hoàn toàn giải phóng.",
+    C: "Miền Bắc bắt đầu đi lên xây dựng CNXH.",
+    D: "Miền Bắc chuẩn bị giải phóng."
+  }, ans: "B", explain: "Ngày 16/5/1955, toán lính Pháp cuối cùng rút khỏi Cát Bà (Hải Phòng), đánh dấu miền Bắc Việt Nam hoàn toàn giải phóng." },
+  { id: 28, topic: "Lịch sử Việt Nam • Bài 7", text: "Ngày 19-12-1946, thay mặt Trung ương Đảng và Chính phủ, Chủ tịch Hồ Chí Minh phát động toàn quốc kháng chiến chống thực dân Pháp cho thấy", options: {
+    A: "âm mưu câu kết giữa thực dân Pháp và quân Trung Hoa dân quốc đã thất bại.",
+    B: "công cuộc chuẩn bị kháng chiến lâu dài của Việt Nam đã hoàn thiện.",
+    C: "nhân dân Việt Nam quyết không nhượng bộ lợi ích tối cao của dân tộc.",
+    D: "Đảng và Chính phủ đã chọn đúng thời cơ để phát động cuộc kháng chiến."
+  }, ans: "C", explain: "Khi thực dân Pháp gửi tối hậu thư đòi tước vũ khí tự vệ, nhân dân ta kiên quyết đứng lên kháng chiến, không nhượng bộ độc lập chủ quyền." },
+  { id: 29, topic: "Lịch sử Việt Nam • Bài 7", text: "Đảng và Chính phủ Việt Nam quyết định phát động toàn quốc kháng chiến chống thực dân Pháp (19 - 12 - 1946) vì lí do nào sau đây?", options: {
+    A: "Thực dân Pháp đang mở rộng cuộc đánh chiếm Nam Bộ.",
+    B: "Thực dân Pháp bắt đầu đánh chiếm các đô thị ở phía Bắc.",
+    C: "Nền độc lập, chủ quyền của dân tộc bị đe dọa nghiêm trọng.",
+    D: "Thời gian “hai bên ngừng bắn” giữa ta và Pháp đã kết thúc."
+  }, ans: "C", explain: "Hành động khiêu khích, lấn tới và tối hậu thư của Pháp đã đe dọa nghiêm trọng nền độc lập, chủ quyền dân tộc." },
+  { id: 30, topic: "Lịch sử Việt Nam • Bài 7", text: "Trong giai đoạn 1945 - 1954, sự kiện nào sau đây đã làm chuyển biến về thế và lực cho cuộc kháng chiến chống thực dân Pháp của nhân dân Việt Nam?", options: {
+    A: "Chiến thắng trong chiến dịch Điện Biên Phủ (1954).",
+    B: "Pháp ngày càng lệ thuộc vào viện trợ của Mĩ (1953).",
+    C: "Mĩ tăng cường viện trợ quân sự cho nước Pháp (1953).",
+    D: "Mĩ can thiệp, dính líu sâu vào Đông Dương (1950)."
+  }, ans: "A", explain: "Chiến thắng Điện Biên Phủ (1954) tạo bước chuyển biến quyết định về thế và lực, buộc Pháp phải kí Hiệp định Giơnevơ." },
+  { id: 31, topic: "Lịch sử Việt Nam • Bài 7", text: "Trong cuộc Tiến công chiến lược Đông - Xuân 1953 - 1954, quân đội và nhân dân Việt Nam thực hiện kế sách gì để đối phó với kế hoạch Nava?", options: {
+    A: "Lừa địch để đánh địch.", B: "Đánh điểm, diệt viện.", C: "Đánh vận động và công kiên.", D: "Điều địch để đánh địch."
+  }, ans: "D", explain: "Ta chủ động mở nhiều hướng tiến công vào những nơi địch yếu nhưng quan trọng nhằm 'điều địch để đánh địch', phá thế tập trung binh lực của Nava." },
+  { id: 32, topic: "Lịch sử Việt Nam • Bài 7", text: "Bài học kinh nghiệm nào trong kháng chiến chống Pháp (1945 - 1954) được Đảng Lao động Việt Nam tiếp tục vận dụng trong kháng chiến chống Mĩ, cứu nước (1954 - 1975)?", options: {
+    A: "Phát huy sự đoàn kết của ba nước Đông Dương, tranh thủ sự đồng thuận của quốc tế.",
+    B: "Kết hợp đấu tranh chính trị và chiến tranh du kích với đấu tranh vũ trang và dân vận.",
+    C: "Kết hợp sức mạnh dân tộc với sức mạnh thời đại, sức mạnh trong nước với quốc tế.",
+    D: "Tăng cường đoàn kết trong nước và quốc tế thông qua hình thức mặt trận thống nhất."
+  }, ans: "C", explain: "Kết hợp sức mạnh dân tộc với sức mạnh thời đại (sức mạnh trong nước với sự ủng hộ quốc tế) là bài học xuyên suốt được vận dụng thành công trong cả hai cuộc kháng chiến." },
+  { id: 33, topic: "Lịch sử Việt Nam • Bài 7", text: "Sự kiện nào sau đây ở Việt Nam đã tác động tích cực đến phong trào đấu tranh giải phóng dân tộc ở các thuộc địa Pháp tại châu Phi?", options: {
+    A: "Chiến dịch Việt Bắc thu - đông (1947).",
+    B: "Pháp đang sa lầy ở Việt Nam (1954).",
+    C: "Chiến thắng Điện Biên Phủ (1954).",
+    D: "Chiến dịch Biên giới thu - đông (1950)."
+  }, ans: "C", explain: "Chiến thắng Điện Biên Phủ (1954) đã cổ vũ mạnh mẽ phong trào giải phóng dân tộc ở các nước thuộc địa của Pháp, đặc biệt tại châu Phi." },
+  { id: 34, topic: "Lịch sử Việt Nam • Bài 7", text: "Điểm chung của Cách mạng tháng Tám (1945), kháng chiến chống thực dân Pháp (1945 – 1954) ở Việt Nam là có sự kết hợp của", options: {
+    A: "đấu tranh chính trị, quân sự và ngoại giao.",
+    B: "lực lượng chính trị với lực lượng vũ trang.",
+    C: "chiến tranh chính quy và du kích.",
+    D: "lực lượng vũ trang ba thứ quân."
+  }, ans: "B", explain: "Cả Cách mạng tháng Tám và kháng chiến chống Pháp đều kết hợp chặt chẽ lực lượng chính trị của quần chúng với lực lượng vũ trang cách mạng." },
+  { id: 35, topic: "Lịch sử Việt Nam • Bài 7", text: "Đại hội đại biểu lần thứ II của Đảng (2 - 1951) đã quyết định đưa Đảng ra hoạt động công khai lấy tên là", options: {
+    A: "Đảng Cộng sản Đông Dương", B: "Đảng Lao động Việt Nam", C: "Đảng Lao động Đông Dương", D: "Đảng Cộng sản Việt Nam"
+  }, ans: "B", explain: "Tháng 2/1951, Đại hội II quyết định đưa Đảng ra hoạt động công khai ở Việt Nam với tên gọi Đảng Lao động Việt Nam." },
+
+  // Lịch sử Việt Nam - Bài 8 (36 - 45)
+  { id: 36, topic: "Lịch sử Việt Nam • Bài 8", text: "Để mở đầu cho cuộc Tiến công chiến lược năm 1972, quân đội Việt Nam đã tấn công vào", options: {
+    A: "Tây Nguyên.", B: "Quảng Trị.", C: "Đông Nam Bộ.", D: "đồng bằng sông Cửu Long."
+  }, ans: "B", explain: "Ngày 30/3/1972, quân ta mở màn Tiến công chiến lược 1972 bằng đòn tiến công vào hướng chủ yếu là Quảng Trị." },
+  { id: 37, topic: "Lịch sử Việt Nam • Bài 8", text: "Chiến dịch mở đầu cuộc tổng tiến công và nổi dậy Xuân 1975 ở Việt Nam là", options: {
+    A: "chiến dịch Đường 14 – Phước Long.", B: "chiến dịch Tây Nguyên.", C: "chiến dịch Huế - Đà Nẵng.", D: "chiến dịch Hồ Chí Minh."
+  }, ans: "B", explain: "Tổng tiến công và nổi dậy Xuân 1975 gồm 3 chiến dịch lớn, mở đầu là Chiến dịch Tây Nguyên (3/1975)." },
+  { id: 38, topic: "Lịch sử Việt Nam • Bài 8", text: "Thắng lợi về chính trị của nhân dân miền Nam trong chiến đấu chống chiến lược “Việt Nam hóa chiến tranh” (1969-1973) là", options: {
+    A: "Trung ương cục miền Nam được thành lập ở miền Nam.",
+    B: "Mặt trận Dân tộc Giải phóng miền Nam Việt Nam ra đời.",
+    C: "Chính phủ Cách mạng lâm thời Cộng hòa miền Nam Việt Nam ra đời.",
+    D: "Các lực lượng vũ trang thống nhất thành Quân giải phóng miền Nam."
+  }, ans: "C", explain: "Tháng 6/1969, Chính phủ Cách mạng lâm thời Cộng hòa miền Nam Việt Nam được thành lập, là thắng lợi chính trị quan trọng." },
+  { id: 39, topic: "Lịch sử Việt Nam • Bài 8", text: "Đặc điểm nổi bật nhất của tình hình Việt Nam sau hiệp định Giơnevơ 1954 là", options: {
+    A: "Pháp rút khỏi Miền Bắc, Miền Bắc nước ta được hoàn toàn giải phóng.",
+    B: "Pháp dựng lên chính quyền tay sai Ngô Đình Diệm, âm mưu chia cắt nước ta.",
+    C: "Việt Nam tạm thời bị chia cắt làm hai miền với hai chế độ chính trị khác nhau.",
+    D: "Pháp chấm dứt chiến tranh và các hành động quân sự với ba nước Đông Dương."
+  }, ans: "C", explain: "Sau Hiệp định Giơnevơ 1954, đất nước tạm thời bị chia cắt làm hai miền Bắc - Nam với hai chế độ chính trị khác nhau." },
+  { id: 40, topic: "Lịch sử Việt Nam • Bài 8", text: "Phong trào Đồng khởi (1959-1960) ở miền Nam Việt Nam thắng lợi dẫn đến sự ra đời của", options: {
+    A: "Mặt trận Liên hiệp quốc dân Việt Nam.",
+    B: "Mặt trận Thống nhất dân tộc phản đế Đông Dương.",
+    C: "Mặt trận Dân tộc giải phóng miền Nam Việt Nam.",
+    D: "Mặt trận Việt Nam độc lập đồng minh."
+  }, ans: "C", explain: "Từ thắng lợi của phong trào Đồng khởi, ngày 20/12/1960 Mặt trận Dân tộc giải phóng miền Nam Việt Nam ra đời." },
+  { id: 41, topic: "Lịch sử Việt Nam • Bài 8", text: "Trong những năm 1961-1965, Mĩ thực hiện chiến lược nào sau đây ở miền Nam Việt Nam?", options: {
+    A: "Đông Dương hóa chiến tranh.", B: "Chiến tranh đặc biệt.", C: "Việt Nam hóa chiến tranh.", D: "Ngăn đe thực tế."
+  }, ans: "B", explain: "Giai đoạn 1961–1965, Mỹ thực hiện chiến lược 'Chiến tranh đặc biệt' ở miền Nam." },
+  { id: 42, topic: "Lịch sử Việt Nam • Bài 8", text: "Thắng lợi của phong trào Đồng khởi (1959-1960) ở miền Nam Việt Nam đã", options: {
+    A: "làm phá sản chiến lược Chiến tranh đặc biệt của Mĩ.",
+    B: "chuyển cách mạng miền Nam từ thế giữ gìn lực lượng sang thế tiến công.",
+    C: "làm sụp đổ hoàn toàn chính quyền tay sai Ngô Đình Diệm.",
+    D: "trực tiếp buộc Mĩ đưa quân đội tham chiến tại chiến trường miền Nam."
+  }, ans: "B", explain: "Đồng khởi 1959–1960 đánh dấu bước nhảy vọt, chuyển cách mạng miền Nam từ thế giữ gìn lực lượng sang thế tiến công." },
+  { id: 43, topic: "Lịch sử Việt Nam • Bài 8", text: "Trong thời kỳ 1954 - 1975, nhân dân miền Nam Việt Nam thực hiện nhiệm vụ chiến lược nào?", options: {
+    A: "Hoàn thành cải cách ruộng đất và triệt để giảm tô, giảm tức.",
+    B: "Chống việc tổ chức bầu cử riêng rẽ của chính quyền Sài Gòn.",
+    C: "Hoàn thành cuộc cách mạng dân tộc dân chủ nhân dân.",
+    D: "Chống chính sách tố cộng, diệt cộng của chính quyền Sài Gòn."
+  }, ans: "C", explain: "Miền Nam thực hiện nhiệm vụ chiến lược là tiếp tục cuộc cách mạng dân tộc dân chủ nhân dân, đánh đổ đế quốc Mỹ và tay sai, thống nhất đất nước." },
+  { id: 44, topic: "Lịch sử Việt Nam • Bài 8", text: "Hành động “Mĩ hóa” cuộc chiến tranh xâm lược Việt Nam thể hiện rõ nhất trong chiến lược chiến tranh nào sau đây của Mĩ?", options: {
+    A: "“Chiến tranh cục bộ” (1965-1968).",
+    B: "“Chiến tranh đặc biệt” (1961-1965).",
+    C: "“Việt Nam hóa chiến tranh” (1969-1972).",
+    D: "“Đông Dương hoá chiến tranh” (1970-1972)."
+  }, ans: "A", explain: "Chiến tranh cục bộ (1965–1968) được tiến hành bằng quân đội viễn chinh Mỹ, quân đồng minh và quân Sài Gòn, trực tiếp 'Mỹ hóa' cuộc chiến." },
+  { id: 45, topic: "Lịch sử Việt Nam • Bài 8", text: "Ý nghĩa lịch sử lớn nhất của chiến thắng “Điện Biên Phủ trên không” ở Việt Nam (1972) là gì?", options: {
+    A: "Làm thất bại âm mưu ngăn chặn sự chi viện từ miền Bắc vào miền Nam.",
+    B: "Làm thất bại âm mưu phá hoại công cuộc xây dựng chủ nghĩa xã hội ở miền Bắc.",
+    C: "Buộc Mĩ phải tuyên bố ngừng hẳn các hoạt động chiến tranh phá hoại ở miền Bắc.",
+    D: "Buộc Mĩ phải kí Hiệp định Pari về chấm dứt chiến tranh, lập lại hòa bình ở Việt Nam."
+  }, ans: "D", explain: "Thắng lợi 'Điện Biên Phủ trên không' (12/1972) đã buộc Mỹ phải quay lại bàn đàm phán và kí Hiệp định Pari (27/1/1973)." },
+
+  // Lịch sử Việt Nam - Bài 9 (46 - 55)
+  { id: 46, topic: "Lịch sử Việt Nam • Bài 9", text: "Mục tiêu cao nhất của Việt Nam trong việc giải quyết tranh chấp chủ quyền biển đảo là gì?", options: {
+    A: "Thúc đẩy phát triển du lịch biển và khai thác thủy sản.",
+    B: "Bảo vệ chủ quyền, lợi ích quốc gia và giữ vững hòa bình.",
+    C: "Mở rộng lãnh thổ nhằm nắm giữ huyết mạch giao thông.",
+    D: "Phát triển kinh tế biển và lập các căn cứ quân sự vững mạnh."
+  }, ans: "B", explain: "Mục tiêu nhất quán của Việt Nam là kiên quyết bảo vệ chủ quyền, lợi ích quốc gia - dân tộc đi đôi với giữ vững môi trường hòa bình, ổn định." },
+  { id: 47, topic: "Lịch sử Việt Nam • Bài 9", text: "Quân đội nào sau đây đã tiến hành xâm lược biên giới Tây Nam của Việt Nam sau năm 1975?", options: {
+    A: "Quân đội Mỹ.", B: "Quân đội Trung Quốc.", C: "Quân Pôn Pốt", D: "Quân đội Campuchia."
+  }, ans: "C", explain: "Từ sau năm 1975, tập đoàn Khơ-me Đỏ (quân Pôn Pốt) liên tục khiêu khích và mở cuộc chiến tranh xâm lược biên giới Tây Nam Việt Nam." },
+  { id: 48, topic: "Lịch sử Việt Nam • Bài 9", text: "Sau năm 1975, Việt Nam đã giành được độc lập và thống nhất, tạo điều kiện cơ bản để làm gì?", options: {
+    A: "Phát triển nền kinh tế thị trường.",
+    B: "Đẩy mạnh hợp tác quốc tế.",
+    C: "Bảo vệ Tổ quốc trong thời kỳ mới.",
+    D: "Mở rộng ảnh hưởng quân sự."
+  }, ans: "C", explain: "Độc lập và thống nhất tạo điều kiện cơ bản để cả nước đi lên CNXH và bảo vệ vững chắc Tổ quốc trong thời kỳ mới." },
+  { id: 49, topic: "Lịch sử Việt Nam • Bài 9", text: "Khi quân Pôn Pốt xâm lược biên giới Tây Nam, Việt Nam đã thực hiện quyền gì để bảo vệ đất nước?", options: {
+    A: "Tự vệ chính đáng.", B: "Đàm phán hòa bình.", C: "Khiêu khích quân đội Pôn Pốt.", D: "Tiến công chiến lược."
+  }, ans: "A", explain: "Việt Nam đã thực hiện quyền tự vệ chính đáng theo Hiến chương Liên hợp quốc để đánh đuổi quân xâm lược Pôn Pốt." },
+  { id: 50, topic: "Lịch sử Việt Nam • Bài 9", text: "Mỹ đã có hành động gì sau năm 1975 đối với Việt Nam?", options: {
+    A: "Bao vây và cấm vận.", B: "Hỗ trợ phát triển kinh tế.", C: "Cải cách chính trị.", D: "Thực hiện tấn công quân sự."
+  }, ans: "A", explain: "Sau năm 1975, Mỹ thực hiện chính sách bao vây, cấm vận kinh tế đối với Việt Nam (kéo dài đến năm 1994)." },
+  { id: 51, topic: "Lịch sử Việt Nam • Bài 9", text: "Trong cuộc tấn công năm 1988 của Trung Quốc, Việt Nam đã làm gì để phản đối?", options: {
+    A: "Tổ chức phản công quân sự quy mô lớn ở biên giới.",
+    B: "Gửi công hàm phản đối và thông báo Liên hợp quốc.",
+    C: "Kêu gọi sự hỗ trợ từ ASEAN và các cường quốc.",
+    D: "Tuyên bố chủ quyền lãnh thổ mới của đất nước."
+  }, ans: "B", explain: "Việt Nam đã gửi công hàm phản đối mạnh mẽ hành động sử dụng vũ lực của Trung Quốc tại quần đảo Trường Sa và thông báo tới Liên hợp quốc." },
+  { id: 52, topic: "Lịch sử Việt Nam • Bài 9", text: "Khu vực nào bị ảnh hưởng nghiêm trọng nhất trong cuộc chiến tranh biên giới phía Bắc của Việt Nam giai đoạn 1984 – 1989?", options: {
+    A: "Lào Cai.", B: "Lạng Sơn.", C: "Vị Xuyên.", D: "Móng Cái."
+  }, ans: "C", explain: "Mặt trận Vị Xuyên (Hà Tuyên, nay thuộc Hà Giang) là nơi diễn ra chiến sự ác liệt và chịu ảnh hưởng nghiêm trọng nhất giai đoạn 1984–1989." },
+  { id: 53, topic: "Lịch sử Việt Nam • Bài 9", text: "Năm 1988, Trung Quốc đã tấn công các đảo nào sau đây của Việt Nam?", options: {
+    A: "Gạc Ma, Cô Lin, Len Đao.",
+    B: "Ba Bình, Cô Lin, Len Đao.",
+    C: "Cồn Cỏ, Len Đao, Cỏ Mây.",
+    D: "Hải Nam, Cô Lin, Len Đao."
+  }, ans: "A", explain: "Tháng 3/1988, Trung Quốc tấn công các bãi đá Gạc Ma, Cô Lin, Len Đao thuộc quần đảo Trường Sa của Việt Nam." },
+  { id: 54, topic: "Lịch sử Việt Nam • Bài 9", text: "Việc quân tình nguyện Việt Nam giúp giải phóng thủ đô Phnôm Pênh của Campuchia đã thể hiện điểm nào trong chính sách đối ngoại của Việt Nam?", options: {
+    A: "Bảo vệ chủ quyền và an ninh đất nước.",
+    B: "Tinh thần quốc tế cao cả và nhân đạo.",
+    C: "Mở rộng lãnh thổ sang quốc gia láng giềng.",
+    D: "Tranh thủ sự ủng hộ của phương Tây."
+  }, ans: "B", explain: "Việc giúp nhân dân Campuchia thoát khỏi họa diệt chủng Pôn Pốt thể hiện tinh thần quốc tế trong sáng, cao cả và nhân đạo." },
+  { id: 55, topic: "Lịch sử Việt Nam • Bài 9", text: "Vấn đề phức tạp nào xuất hiện trong quan hệ giữa Việt Nam, Trung Quốc và Campuchia sau năm 1975?", options: {
+    A: "Các vấn đề về biên giới và chủ quyền.",
+    B: "Hợp tác kinh tế và khoa học – công nghệ.",
+    C: "Việc thành lập các tổ chức quốc tế mới.",
+    D: "Các cuộc xung đột quân sự, tôn giáo."
+  }, ans: "A", explain: "Sau năm 1975, quan hệ với Trung Quốc và Campuchia nảy sinh các vấn đề phức tạp về biên giới, lãnh thổ và chủ quyền." },
+
+  // Lịch sử Việt Nam - Bài 10 (56 - 64)
+  { id: 56, topic: "Lịch sử Việt Nam • Bài 10", text: "Về đối ngoại giai đoạn 2006 đến nay của Đảng Cộng sản Việt Nam chủ trương", options: {
+    A: "Đẩy mạnh công nghiệp hóa, hiện đại hóa gắn liền với phát triển kinh tế tri thức.",
+    B: "Tăng cường xây dựng hệ thống chính trị trong sạch, vững mạnh.",
+    C: "Thực hiện chiến lược hội nhập quốc tế toàn diện trên các lĩnh vực.",
+    D: "Xây dựng và bảo vệ vững chắc Tổ quốc, giữ vững môi trường hòa bình, ổn định."
+  }, ans: "C", explain: "Từ năm 2006 đến nay, Đảng chủ trương chuyển từ 'hội nhập kinh tế quốc tế' sang 'hội nhập quốc tế toàn diện' trên mọi lĩnh vực." },
+  { id: 57, topic: "Lịch sử Việt Nam • Bài 10", text: "Chủ trương đổi mới về văn hóa-xã hội giai đoạn 2006 đến nay của Đảng cộng sản Việt Nam nhằm", options: {
+    A: "Đẩy mạnh công nghiệp hóa, hiện đại hóa gắn liền với phát triển kinh tế tri thức.",
+    B: "Tăng cường xây dựng hệ thống chính trị trong sạch, vững mạnh.",
+    C: "Thực hiện chiến lược hội nhập quốc tế toàn diện trên các lĩnh vực.",
+    D: "Phát triển con người toàn diện và xây dựng nền văn hóa Việt Nam tiên tiến."
+  }, ans: "D", explain: "Về văn hóa - xã hội từ 2006 đến nay: phát triển con người toàn diện và xây dựng nền văn hóa Việt Nam tiên tiến, đậm đà bản sắc dân tộc." },
+  { id: 58, topic: "Lịch sử Việt Nam • Bài 10", text: "Đại hội nào của Đảng Cộng sản Việt Nam mở đầu cho công cuộc đổi mới đất nước?", options: {
+    A: "Đại hội V (1982).", B: "Đại hội VI (1986).", C: "Đại hội VII (1991).", D: "Đại hội VIII (1996)."
+  }, ans: "B", explain: "Đại hội đại biểu toàn quốc lần thứ VI của Đảng (12/1986) đã đề ra đường lối đổi mới toàn diện đất nước." },
+  { id: 59, topic: "Lịch sử Việt Nam • Bài 10", text: "Ba chương trình kinh tế được đề ra trong đường lối đổi mới của Đảng Cộng sản Việt Nam giai đoạn 1986-1995 là", options: {
+    A: "Lương thực - Thực phẩm, Công nghiệp nhẹ và Thủy hải sản.",
+    B: "Lương thực - Thực phẩm, Công nghiệp nặng và Thủy hải sản.",
+    C: "Lương thực- Thực phẩm, Hàng tiêu dùng và Hàng xuất khẩu.",
+    D: "Lương thực - Thực phẩm, Hàng tiêu dùng và sản xuất giày da."
+  }, ans: "C", explain: "Ba chương trình kinh tế lớn của Đại hội VI: Lương thực - thực phẩm, Hàng tiêu dùng và Hàng xuất khẩu." },
+  { id: 60, topic: "Lịch sử Việt Nam • Bài 10", text: "Về kinh tế giai đoạn 1996 - 2006, đường lối đổi mới của Đảng Cộng sản Việt Nam xác định", options: {
+    A: "Xây dựng nền kinh tế mở, hội nhập với khu vực và thế giới.",
+    B: "Đổi mới chính trị phải được tiến hành tích cực và vững chắc.",
+    C: "Xây dựng và tổ chức thực hiện Ba chương trình kinh tế lớn.",
+    D: "Chủ trương kết hợp sức mạnh dân tộc và sức mạnh thời đại."
+  }, ans: "A", explain: "Giai đoạn 1996–2006 xác định đẩy mạnh CNH-HĐH, xây dựng nền kinh tế mở, hội nhập khu vực và thế giới." },
+  { id: 61, topic: "Lịch sử Việt Nam • Bài 10", text: "Về đối ngoại, giai đoạn 1996 - 2006, đường lối đổi mới của Đảng Cộng sản Việt Nam xác định", options: {
+    A: "công nghiệp hoá, hiện đại hoá.", B: "điện khí hoá toàn quốc.", C: "tập thể hoá nông nghiệp.", D: "hội nhập kinh tế quốc tế và khu vực."
+  }, ans: "D", explain: "Trọng tâm đối ngoại giai đoạn 1996–2006 là chủ động hội nhập kinh tế quốc tế và khu vực." },
+  { id: 62, topic: "Lịch sử Việt Nam • Bài 10", text: "Về văn hóa giai đoạn 1996 - 2006, Đảng cộng sản Việt Nam xác định", options: {
+    A: "Đẩy mạnh cải cách các tổ chức và hoạt động của Nhà nước",
+    B: "Giải quyết các vấn đề xã hội như tạo thêm việc làm, xóa đói, giảm nghèo.",
+    C: "Xây dựng và phát triển nền văn hóa tiên tiến, đậm đà bản sắc dân tộc.",
+    D: "Đặt trọng tâm chủ trương “hội nhập kinh tế quốc tế và khu vực”."
+  }, ans: "C", explain: "Nghị quyết Trung ương 5 khóa VIII (1998) và giai đoạn 1996–2006 xác định xây dựng nền văn hóa tiên tiến, đậm đà bản sắc dân tộc." },
+  { id: 63, topic: "Lịch sử Việt Nam • Bài 10", text: "Chủ trương đổi mới về kinh tế giai đoạn 2006 đến nay của Đảng Cộng sản Việt Nam là", options: {
+    A: "Đẩy mạnh công nghiệp hóa, hiện đại hóa gắn liền với phát triển kinh tế tri thức.",
+    B: "Tăng cường xây dựng hệ thống chính trị trong sạch, vững mạnh.",
+    C: "Thực hiện chiến lược hội nhập quốc tế toàn diện trên các lĩnh vực.",
+    D: "Xây dựng và bảo vệ vững chắc Tổ quốc, giữ vững môi trường hòa bình, ổn định."
+  }, ans: "A", explain: "Từ Đại hội X (2006) đến nay, chủ trương đổi mới kinh tế gắn đẩy mạnh CNH-HĐH với phát triển kinh tế tri thức." },
+  { id: 64, topic: "Lịch sử Việt Nam • Bài 10", text: "Chủ trương đổi mới về chính trị giai đoạn 2006 đến nay của Đảng Cộng sản Việt Nam là", options: {
+    A: "Đẩy mạnh công nghiệp hóa, hiện đại hóa gắn liền với phát triển kinh tế tri thức.",
+    B: "Tăng cường xây dựng hệ thống chính trị trong sạch, vững mạnh.",
+    C: "Thực hiện chiến lược hội nhập quốc tế toàn diện trên các lĩnh vực.",
+    D: "Xây dựng và bảo vệ vững chắc Tổ quốc, giữ vững môi trường hòa bình, ổn định."
+  }, ans: "B", explain: "Đổi mới chính trị từ 2006 đến nay tập trung xây dựng Đảng và hệ thống chính trị trong sạch, vững mạnh, xây dựng Nhà nước pháp quyền XHCN." },
+
+  // Lịch sử Việt Nam - Bài 11 (65 - 74)
+  { id: 65, topic: "Lịch sử Việt Nam • Bài 11", text: "Nội dung nào sau đây là thành tựu về kinh tế đối ngoại của Việt Nam từ sau năm 1986?", options: {
+    A: "tốc độ tăng trưởng kinh tế tương đối bền vững.",
+    B: "cơ cấu ngành chuyển dịch theo hướng hiện đại hóa.",
+    C: "nguồn vốn đầu tư của nước ngoài tăng nhanh chóng.",
+    D: "hệ thống chính trị tinh gọn, hoạt động hiệu quả."
+  }, ans: "C", explain: "Thu hút vốn đầu tư trực tiếp nước ngoài (FDI) tăng nhanh là thành tựu tiêu biểu về kinh tế đối ngoại." },
+  { id: 66, topic: "Lịch sử Việt Nam • Bài 11", text: "Thành tựu lớn nhất của Việt Nam trong lĩnh vực nông nghiệp khi tiến hành công cuộc đổi mới đất nước (từ năm 1986) là", options: {
+    A: "tự túc được một phần lương thực, thực phẩm.",
+    B: "trở thành nước xuất khẩu nông sản hàng đầu thế giới.",
+    C: "trở thành nước xuất khẩu gạo lớn nhất Đông Nam Á.",
+    D: "đa dạng hóa các sản phẩm nông nghiệp xuất khẩu."
+  }, ans: "B", explain: "Từ nước thiếu ăn, Việt Nam đã bảo đảm an ninh lương thực và trở thành nước xuất khẩu nông sản (gạo, cà phê, hồ tiêu, hạt điều...) hàng đầu thế giới." },
+  { id: 67, topic: "Lịch sử Việt Nam • Bài 11", text: "Ngày 11-7-1995 diễn ra sự kiện gì gắn với chính sách đối ngoại của Đảng ta trong thời kì đổi mới?", options: {
+    A: "Việt Nam và Mĩ bình thường hóa quan hệ ngoại giao.",
+    B: "Việt Nam chính thức gia nhập Hiệp hội các nước Đông Nam Á.",
+    C: "Việt Nam trở thành thành viên của tổ chức Liên hợp quốc.",
+    D: "Việt Nam thiết lập quan hệ đối tác chiến lược toàn diện với Mĩ."
+  }, ans: "A", explain: "Ngày 11/7/1995, Tổng thống Mỹ B. Clinton tuyên bố bình thường hóa quan hệ ngoại giao với Việt Nam." },
+  { id: 68, topic: "Lịch sử Việt Nam • Bài 11", text: "Nội dung nào sau đây là đặc điểm của kinh tế Việt Nam trong thời kì quá độ lên chủ nghĩa xã hội (từ 1986 đến nay)?", options: {
+    A: "Kinh tế thị trường định hướng xã hội chủ nghĩa.",
+    B: "Quản lí kinh tế tập trung, quan liêu bao cấp.",
+    C: "Phát triển một nền kinh tế tự cung, tự cấp.",
+    D: "Kinh tế nông nghiệp lạc hậu, nhỏ lẻ, phân tán."
+  }, ans: "A", explain: "Nền kinh tế Việt Nam thời kỳ đổi mới là nền kinh tế thị trường định hướng xã hội chủ nghĩa." },
+  { id: 69, topic: "Lịch sử Việt Nam • Bài 11", text: "Việc Việt Nam gia nhập ASEAN (1995) chứng tỏ", options: {
+    A: "ASEAN đã trở thành một liên minh kinh tế - chính trị.",
+    B: "ASEAN kết nạp cả các nước ngoài khu vực Đông Nam Á.",
+    C: "vị thế quốc tế của ASEAN được nâng cao hơn trước.",
+    D: "với công cuộc đổi mới, Việt Nam đã hội nhập quốc tế sâu rộng."
+  }, ans: "D", explain: "Gia nhập ASEAN (7/1995) là dấu mốc quan trọng khẳng định bước tiến hội nhập khu vực và quốc tế sâu rộng của Việt Nam." },
+  { id: 70, topic: "Lịch sử Việt Nam • Bài 11", text: "Quá trình nào sau đây cho thấy công cuộc Đổi mới ở Việt Nam hiện nay đang tiếp tục được đẩy mạnh?", options: {
+    A: "Hoàn thành cải cách nền giáo dục.",
+    B: "Hội nhập quốc tế toàn diện, sâu rộng.",
+    C: "Hoàn thành quá trình hội nhập khu vực về văn hoá.",
+    D: "Thoát khỏi khủng hoảng nợ công ở khu vực và toàn cầu."
+  }, ans: "B", explain: "Hội nhập quốc tế toàn diện, sâu rộng cho thấy công cuộc Đổi mới tiếp tục được đẩy mạnh và phát triển." },
+  { id: 71, topic: "Lịch sử Việt Nam • Bài 11", text: "Nội dung nào sau đây thể hiện đúng về thành tựu của công cuộc Đổi mới ở Việt Nam?", options: {
+    A: "Xoá bỏ tình trạng đói nghèo và tình trạng chênh lệch giàu nghèo trong đời sống xã hội.",
+    B: "Đạt được nhiều thành tựu về chính trị, kinh tế, xã hội, văn hoá, hội nhập quốc tế.",
+    C: "Xoá bỏ tình trạng người bóc lột người và nền kinh tế bao cấp.",
+    D: "Đạt được thành tựu lớn và thay đổi cơ bản trạng thái văn hoá."
+  }, ans: "B", explain: "Công cuộc Đổi mới đã đạt được những thành tựu to lớn, toàn diện trên các lĩnh vực chính trị, kinh tế, xã hội, văn hóa và hội nhập quốc tế." },
+  { id: 72, topic: "Lịch sử Việt Nam • Bài 11", text: "Nội dung nào sau đây được thực hiện xuyên suốt trong đường lối đổi mới của Đảng Cộng sản Việt Nam từ năm 1986 đến nay?", options: {
+    A: "Xây dựng nền kinh tế pháp quyền của nhân dân, do nhân dân, vì nhân dân.",
+    B: "Phát triển kinh tế tư nhân thành yếu tố vai trò chủ lực trong nền kinh tế.",
+    C: "Xây dựng nền kinh tế thị trường tiến lên chủ nghĩa xã hội.",
+    D: "Phát triển kinh tế nhiều thành phần định hướng xã hội chủ nghĩa."
+  }, ans: "D", explain: "Phát triển nền kinh tế hàng hóa nhiều thành phần định hướng xã hội chủ nghĩa là chủ trương nhất quán xuyên suốt từ 1986 đến nay." },
+  { id: 73, topic: "Lịch sử Việt Nam • Bài 11", text: "Một trong những thành công lớn của ngoại giao Việt Nam trong năm 1995 là gì?", options: {
+    A: "Việt Nam và Mĩ bình thường hóa quan hệ.",
+    B: "Việt Nam gia nhập tổ chức Liên hợp quốc.",
+    C: "Việt Nam gia nhập tổ chức thương mại thế giới.",
+    D: "Việt Nam gia nhập diễn đàn kinh tế Á - Âu."
+  }, ans: "A", explain: "Năm 1995 ghi dấu mốc ngoại giao lớn khi Việt Nam và Mỹ bình thường hóa quan hệ (11/7/1995) và Việt Nam gia nhập ASEAN (28/7/1995)." },
+  { id: 74, topic: "Lịch sử Việt Nam • Bài 11", text: "Nhân tố quyết định thắng lợi công cuộc đổi mới đất nước (từ năm 1986) là", options: {
+    A: "biết nắm bắt thời cơ, vượt qua thách thức đưa đất nước tiến lên.",
+    B: "coi giáo dục và đào tạo, khoa học kĩ thuật là quốc sách hàng đầu.",
+    C: "đường lối lãnh đạo đúng đắn của Đảng Cộng sản Việt Nam.",
+    D: "nắm bắt xu thế phát triển của thế giới và phát huy nội lực trong nước."
+  }, ans: "C", explain: "Sự lãnh đạo với đường lối đúng đắn, sáng tạo của Đảng Cộng sản Việt Nam là nhân tố quyết định thắng lợi của công cuộc Đổi mới." }
+];
+const PART2 = [
+  { id: 1, topic: "Bài 7 • Câu 21", text: "Đọc đoạn tư liệu sau đây:\n“Thi đua là yêu nước, yêu nước thì phải thi đua, và những người thi đua là những người yêu nước nhất”; “Người người thi đua, ngành ngành thi đua, ta nhất định thắng, địch nhất định thua”.\n(Bài phát biểu Chủ tịch Hồ Chí Minh tại đại hội các chiến sĩ thi đua và cán bộ gương mẫu toàn quốc tháng 5/1952)", items: [
+    { key: "a", text: "a. Là lời kêu gọi toàn quốc kháng chiến của Chủ tịch Hồ Chí Minh.", ans: false },
+    { key: "b", text: "b. Là lời kêu gọi thi đua yêu nước của Chủ tịch Hồ Chí Minh.", ans: true },
+    { key: "c", text: "c. Lời kêu gọi xuất phát từ lợi ích Nhân dân, đem lại độc lập tự do.", ans: true },
+    { key: "d", text: "d. Lời kêu gọi xuất phát từ lợi ích Nhân dân, thống nhất đất nước.", ans: false }
+  ], explain: "a) Sai vì đây là lời phát biểu tại Đại hội chiến sĩ thi đua 5/1952 (không phải Lời kêu gọi toàn quốc kháng chiến 19/12/1946). d) Sai vì bối cảnh năm 1952 là kháng chiến chống Pháp giành độc lập tự do, chưa phải nhiệm vụ thống nhất đất nước sau 1954." },
+
+  { id: 2, topic: "Bài 7 • Câu 22", text: "Đọc đoạn tư liệu sau đây:\n“…Chúng ta muốn hòa bình, chúng ta phải nhân nhượng. Nhưng chúng ta càng nhân nhượng, thực dân Pháp càng lấn tới, vì chúng quyết tâm cướp nước ta lần nữa!\nKhông! Chúng ta thà hi sinh tất cả chứ nhất định không chịu mất nước, nhất định không chịu làm nô lệ”.\n(Hồ Chí Minh, Lời kêu gọi toàn quốc kháng chiến (19-12-1946), trích trong Hồ Chí Minh, Toàn tập, Tập 4, NXB Chính trị quốc gia, Hà Nội, 2011, tr.534).", items: [
+    { key: "a", text: "a. Ngày 19-12-1946, chủ tịch Hồ Chí Minh ra Lời kêu gọi toàn quốc kháng chiến chống lại sự xâm lược của thực dân Pháp và đế quốc Mỹ.", ans: false },
+    { key: "b", text: "b. Lời kêu gọi toàn quốc kháng chiến cho thấy thiện chí hòa bình của dân tộc Việt Nam và dã tâm xâm lược nước ta của thực dân Pháp.", ans: true },
+    { key: "c", text: "c. Chủ tịch Hồ Chí Minh ra Lời kêu gọi toàn quốc kháng chiến là sự kiện mở đầu cuộc kháng chiến chống thực dân Pháp của nhân dân ta.", ans: true },
+    { key: "d", text: "d. Đoạn tư liệu thể hiện đường lối kháng chiến chống Pháp của Đảng là đúng đắn.", ans: true }
+  ], explain: "a) Sai vì năm 1946 chỉ chống thực dân Pháp xâm lược (chưa phải đế quốc Mỹ trực tiếp xâm lược). b, c, d đúng." },
+
+  { id: 3, topic: "Bài 7 • Câu 23", text: "Cho bảng dữ liệu về một số thắng lợi tiêu biểu trong những năm 1946-1950:", media: "table23", items: [
+    { key: "a", text: "a. Các chiến dịch của ta trong những năm 1946-1950 đều nhằm tiêu diệt một bộ phận sinh lực địch.", ans: true },
+    { key: "b", text: "b. Cuộc chiến đấu ở các đô thị Bắc vĩ tuyến 16 làm kế hoạch “đánh nhanh, thắng nhanh” của thực dân Pháp bị thất bại hoàn toàn.", ans: false },
+    { key: "c", text: "c. Chiến dịch Việt Bắc 1947 là chiến dịch phản công lớn đầu tiên của quân ta.", ans: true },
+    { key: "d", text: "d. Đông Khê là trận đánh diễn ra ác liệt giữa ta và Pháp và có ý nghĩa quyết định đến thắng lợi của quân dân ta trong chiến dịch Biên giới thu - đông năm 1950.", ans: true }
+  ], explain: "b) Sai vì cuộc chiến đấu ở các đô thị Bắc vĩ tuyến 16 chỉ bước đầu làm phá sản kế hoạch 'đánh nhanh, thắng nhanh'; đến Chiến dịch Việt Bắc 1947 kế hoạch đó mới thất bại hoàn toàn." },
+
+  { id: 4, topic: "Bài 8 • Câu 34", text: "Đọc đoạn tư liệu sau đây:\n“Vào lúc 17 giờ ngày 26/4, quân ta đã nổ súng mở đầu chiến dịch, năm cánh quân của ta đã vượt qua tuyến phòng thủ của địch để tiến vào trung tâm Sài Gòn, đánh chiếm các cơ quan đầu não của chúng. 10 giờ 45 phút ngày 30/4, xe tăng và bộ binh của ta tiến vào Dinh Độc Lập, bắt toàn bộ Nội các của Sài Gòn, Dương Văn Minh vừa lên chức tổng thống ngày 28/4 đã phải tuyên bố đầu hàng quân ta không điều kiện. Đến 11 giờ 30 phút cùng ngày, lá cờ cách mạng tung bay trên Dinh Độc Lập, báo hiệu sự toàn thắng của chiến dịch Hồ Chí Minh lịch sử”.\n(Lịch sử, ý nghĩa ngày giải phóng miền Nam, thống nhất đất nước 30/4, Trang thông tin điện tử Đảng bộ thành phố Đà Lạt)", items: [
+    { key: "a", text: "a. Chiến dịch Hồ Chí Minh là chiến dịch mở đầu cuộc Tổng tiến công và nổi dậy Mùa Xuân năm 1975.", ans: false },
+    { key: "b", text: "b. Ngày 30/4/1975, tập đoàn Ngô Đình Diệm đã đầu hàng quân ta không điều kiện.", ans: false },
+    { key: "c", text: "c. Chiến dịch Hồ Chí Minh đã kết thúc 30 năm kháng chiến chống Mỹ cứu nước của quân dân Việt Nam.", ans: false },
+    { key: "d", text: "d. Ngày 30/4/1975 là ngày giải phóng hoàn toàn miền Nam, thống nhất đất nước.", ans: true }
+  ], explain: "a) Sai (mở đầu là chiến dịch Tây Nguyên). b) Sai (Dương Văn Minh đầu hàng, Ngô Đình Diệm bị lật đổ từ 1963). c) Sai (kháng chiến chống Mỹ kéo dài 21 năm: 1954–1975; 30 năm là tính cả chống Pháp và Mỹ 1945–1975). d) Đúng." },
+
+  { id: 5, topic: "Bài 8 • Câu 35", text: "Đọc đoạn tư liệu sau đây:\n\"Năm tháng sẽ trôi qua, nhưng thắng lợi của nhân dân ta trong sự nghiệp kháng chiến chống Mỹ, cứu nước mãi mãi được ghi vào lịch sử dân tộc ta như một trong những trang chói lọi nhất, một biểu tượng sáng ngời về sự toàn thắng của chủ nghĩa anh hùng cách mạng và trí tuệ con người, và đi vào lịch sử thế giới như một chiến công vĩ đại của thế kỷ XX, một sự kiện có tầm quan trọng quốc tế to lớn và có tính thời đại sâu sắc\".\n(Đảng Cộng sản Việt Nam, Báo cáo chính trị của Ban Chấp hành Trung ương tại Đại hội đại biểu toàn quốc lần thứ IV (1976), trích trong: Văn kiện Đảng, Toàn tập, Tập 37, NXB Chính trị quốc gia, Hà Nội, 2004, tr.457)", items: [
+    { key: "a", text: "a. Tư liệu trên nói về ý nghĩa cuộc kháng chiến chống Mỹ của nhân dân Việt Nam.", ans: true },
+    { key: "b", text: "b. Cuộc kháng chiến này đã chấm dứt hoàn toàn chủ nghĩa thực dân mới trên thế giới.", ans: false },
+    { key: "c", text: "c. Đó là một chiến công vĩ đại, có tầm quan trọng quốc tế to lớn và tính thời đại sâu sắc.", ans: true },
+    { key: "d", text: "d. Cuộc kháng chiến chống Mỹ thắng lợi đã chấm dứt mọi cuộc chiến tranh ở Việt Nam.", ans: false }
+  ], explain: "b) Sai (không chấm dứt hoàn toàn chủ nghĩa thực dân mới trên toàn thế giới). d) Sai (sau 1975 vẫn còn chiến tranh bảo vệ Tổ quốc ở biên giới Tây Nam và phía Bắc). a, c đúng." },
+
+  { id: 6, topic: "Bài 8 • Câu 36", text: "Đọc đoạn tư liệu sau đây:\n“Trong thời đại ngày nay, khi các lực lượng cách mạng trên thế giới đang ở thế tiến công, một dân tộc đất không rộng, người không đông, song đoàn kết chặt chẽ và đấu tranh kiên quyết dưới sự lãnh đạo của một đảng Mác – Lênin có đường lối và phương pháp cách mạng đúng đắn, giương cao hai ngọn cờ độc lập dân tộc và chủ nghĩa xã hội, lại được sự đồng tình, ủng hộ và giúp đỡ của các nước xã hội chủ nghĩa, các lực lượng cách mạng và nhân dân tiến bộ trên thế giới, thì hoàn toàn có thể đánh bại mọi thế lực đế quốc xâm lược, dù đó là tên đế quốc đầu sỏ”.\n(Báo cáo chính trị, Ban chấp hành Trung ương Đảng tại Đại hội đại biểu Toàn quốc lần thứ IV, NXB Sự thật, Hà Nội, 1977, tr.27-28)", items: [
+    { key: "a", text: "a. Đoạn trích trên nói về nguyên nhân thắng lợi của cuộc kháng chiến chống Mỹ.", ans: true },
+    { key: "b", text: "b. Sự lãnh đạo của Đảng với đường lối và phương pháp đúng đắn là nguyên nhân quyết định đến thắng lợi của cuộc kháng chiến chống Mỹ, cứu nước.", ans: true },
+    { key: "c", text: "c. Các nước xã hội chủ nghĩa đồng tình, ủng hộ, giúp đỡ ta ngay từ đầu cuộc kháng chiến.", ans: true },
+    { key: "d", text: "d. Cuộc kháng chiến chống Mỹ cứu nước diễn ra trong bối cảnh lực lượng cách mạng thế giới đang ở thế tiến công.", ans: true }
+  ], explain: "Cả 4 ý a, b, c, d đều phản ánh đúng nội dung đoạn tư liệu về nguyên nhân và bối cảnh thắng lợi của cuộc kháng chiến chống Mỹ." },
+
+  { id: 7, topic: "Bài 9 • Câu 47", text: "Đọc đoạn tư liệu sau đây:\n“Việc hoàn thành thống nhất đất nước về mặt Nhà nước đã tạo những điều kiện chính trị cơ bản để phát huy sức mạnh toàn diện của đất nước trong công cuộc xây dựng đất nước giàu mạnh, văn minh theo định hướng xã hội chủ nghĩa, trong nhiệm vụ bảo vệ Tổ quốc và mở rộng quan hệ với các nước trên thế giới.”\n(Trần Đức Cường (chủ biên), Lịch sử Việt Nam, tập 14, Nxb Khoa học xã hội, năm 2017, Tr.460)", items: [
+    { key: "A", text: "A. Nội dung đoạn tư liệu trên đề cập đến ý nghĩa của việc thống nhất đất nước về mặt lãnh thổ ở Việt Nam sau năm 1975.", ans: false },
+    { key: "B", text: "B. Sự thống nhất này giúp phát huy sức mạnh toàn diện của đất nước trong quá trình xây dựng và bảo vệ Tổ quốc.", ans: true },
+    { key: "C", text: "C. Nhờ có nền tảng chính trị vững chắc từ việc thống nhất, Việt Nam có điều kiện thuận lợi để xây dựng đất nước trở thành cường quốc hùng mạnh.", ans: false },
+    { key: "D", text: "D. Việc hoàn thành thống nhất về mặt Nhà nước mở ra khả năng mở rộng quan hệ quốc tế, nâng cao vị thế của Việt Nam trên trường quốc tế.", ans: true }
+  ], explain: "A sai (thống nhất về mặt Nhà nước, không phải lãnh thổ). C sai (tư liệu nói xây dựng đất nước giàu mạnh, văn minh theo định hướng XHCN, không nói thành 'cường quốc hùng mạnh'). B, D đúng." },
+
+  { id: 8, topic: "Bài 9 • Câu 48", text: "Đọc đoạn tư liệu sau đây:\n“Theo yêu cầu của Chính phủ Cộng hòa Nhân dân Campuchia, Việt Nam để lại một lực lượng quân tình nguyện và cử chuyên gia các ngành sang giúp nhân dân Campuchia ổn định cuộc sống. Quân đội Việt Nam phối hợp với lực lượng vũ trang của Cộng hòa Nhân dân Campuchia truy quét tàn quân Pôn Pốt, …”\n(Trần Đức Cường (chủ biên), Lịch sử Việt Nam, tập 14, Nxb Khoa học xã hội, năm 2017, Tr.350)", items: [
+    { key: "A", text: "A. Việt Nam đã để lại lực lượng quân tình nguyện và chuyên gia ở Campuchia theo yêu cầu của Liên hợp quốc.", ans: false },
+    { key: "B", text: "B. Sự hỗ trợ này nhằm giúp Campuchia ổn định cuộc sống và đối phó với tàn quân Pôn Pốt.", ans: true },
+    { key: "C", text: "C. Việc phối hợp giữa quân đội Việt Nam và lực lượng vũ trang Campuchia góp phần bảo đảm an ninh, trật tự ở khu vực Đông Nam Á.", ans: true },
+    { key: "D", text: "D. Hoạt động hỗ trợ Campuchia của Việt Nam không chỉ thể hiện tinh thần quốc tế cao cả mà còn góp phần củng cố tình hữu nghị, hợp tác giữa hai nước.", ans: true }
+  ], explain: "A sai vì theo yêu cầu của Chính phủ Cộng hòa Nhân dân Campuchia (không phải Liên hợp quốc). B, C, D đúng." },
+
+  { id: 9, topic: "Bài 9 • Câu 49", text: "Đọc đoạn tư liệu sau đây:\n“Với thắng lợi của hai cuộc chiến tranh bảo vệ Tổ quốc, Việt Nam đã bảo vệ được chủ quyền dân tộc và toàn vẹn lãnh thổ, tạo điều kiện để tiếp tục sự nghiệp xây dựng chủ nghĩa xã hội trên phạm vi cả nước. Đồng thời, Việt Nam cũng làm tròn nghĩa vụ quốc tế với nhân dân Campuchia và nhân dân Lào, tích cực góp phần bảo vệ độc lập dân tộc và hòa bình ở Đông Dương và Đông Nam Á.”\n(Trần Đức Cường (chủ biên), Lịch sử Việt Nam, tập 14, Nxb Khoa học xã hội, năm 2017, Tr.358)", items: [
+    { key: "A", text: "A. Thắng lợi của hai cuộc chiến tranh bảo vệ Tổ quốc giúp Việt Nam giữ vững được quyền chủ động trên chiến trường.", ans: false },
+    { key: "B", text: "B. Thắng lợi này tạo điều kiện thuận lợi để Việt Nam tiếp tục xây dựng chủ nghĩa xã hội ở miền Bắc và giải phóng hoàn toàn miền Nam.", ans: false },
+    { key: "C", text: "C. Việt Nam đã hoàn thành nghĩa vụ quốc tế với Campuchia và Lào, đồng thời góp phần bảo vệ độc lập dân tộc và hòa bình trong khu vực Đông Dương và Đông Nam Á.", ans: true },
+    { key: "D", text: "D. Thắng lợi trong việc bảo vệ Tổ quốc đã củng cố vị thế quốc tế của Việt Nam, đóng góp tích cực vào hòa bình, ổn định khu vực trong bối cảnh địa chính trị phức tạp.", ans: true }
+  ], explain: "A sai (tư liệu không nêu giữ vững quyền chủ động trên chiến trường). B sai (sau 1975 miền Nam đã được giải phóng hoàn toàn, xây dựng CNXH trên cả nước). C, D đúng." },
+
+  { id: 10, topic: "Bài 11 • Câu 69", text: "Đọc đoạn tư liệu sau đây:\n“Đường lối đổi mới đất nước, đi lên chủ nghĩa xã hội do Đại hội toàn quốc lần thứ VI của Đảng đề ra đã thật sự đi vào cuộc sống và đạt được những thành tựu bước đầu rất quan trọng, trước tiên là lĩnh vực kinh tế - xã hội, trong việc thực hiện những mục tiêu của Ba chương trình kinh tế.\nVề lương thực, thực phẩm, từ chỗ thiếu ăn triền miên (năm 1988, nước ta phải nhập hơn 45 vạn tấn gạo), đến năm 1990, chúng ta đã vươn lên đáp ứng nhu cầu trong nước, có dự trữ và xuất khẩu, góp phần quan trọng ổn định đời sống nhân dân và thay đổi cán cân xuất - nhập khẩu. Đó là kết quả tổng hợp của việc phát triển sản xuất, thực hiện chính sách khoán trong nông nghiệp, xóa bỏ chế độ bao cấp, tự do lưu thông và điều hòa cung cầu lương thực - thực phẩm trên phạm vi cả nước”.\n(Lê Mậu Hãn (chủ biên): Đại cương Lịch sử Việt Nam, tập 3, NXB Giáo dục, 2000, tr.310-311).", items: [
+    { key: "a", text: "a. Thành tựu bước đầu của công cuộc đổi mới ở Việt Nam là thực hiện những mục tiêu của Ba chương trình kinh tế.", ans: true },
+    { key: "b", text: "b. Từ năm 1988, Việt Nam đã không còn phải nhập khẩu lương thực, thực phẩm từ bên ngoài.", ans: false },
+    { key: "c", text: "c. Có được thành tựu bước đầu trong việc giải quyết vấn đề lương thực, thực phẩm là do sự thay đổi trong đường lối lãnh đạo của Đảng.", ans: true },
+    { key: "d", text: "d. Thành tựu bước đầu của công cuộc đổi mới ở Việt Nam chứng tỏ chủ trương đổi mới của Đảng là đúng đắn.", ans: true }
+  ], explain: "b) Sai vì năm 1988 nước ta vẫn phải nhập hơn 45 vạn tấn gạo; đến năm 1990 mới đáp ứng nhu cầu và xuất khẩu. a, c, d đúng." },
+
+  { id: 11, topic: "Bài 11 • Câu 70", text: "Đọc đoạn tư liệu sau đây:\n“Phát triển quan điểm kinh tế của Đại hội VI, Hội nghị lần thứ 6 (tháng 3-1989) của Ban chấp hành Trung ương đã khẳng định việc phát triển kinh tế hàng hóa nhiều thành phần là một chủ trương chiến lược lâu dài trong thời kì quá độ đi lên chủ nghĩa xã hội. Chính sách này được nhân dân hưởng ứng rộng rãi và đã đi nhanh vào cuộc sống, góp phần phát huy quyền làm chủ của nhân dân về kinh tế, khơi dậy được nhiều tiềm năng và sức sáng tạo của nhân dân để phát triển sản xuất, dịch vụ, tạo thêm việc làm cho người lao động và tăng sản phẩm cho xã hội, tạo ra sự cạnh tranh sống động trên thị trường”.\n(Lê Mậu Hãn (chủ biên): Đại cương Lịch sử Việt Nam, tập 3, NXB Giáo dục, 2000, tr.312).", items: [
+    { key: "a", text: "a. Hội nghị lần thứ 6 (tháng 3-1989) của Ban chấp hành Trung ương đã đề ra đường lối đổi mới đất nước.", ans: false },
+    { key: "b", text: "b. Quần chúng nhân dân không đồng tình với chính sách phát triển nền kinh tế hàng hóa nhiều thành phần của Đảng.", ans: false },
+    { key: "c", text: "c. Chính sách phát triển nền kinh tế hàng hóa nhiều thành phần của Đảng có giá trị thực tiễn to lớn.", ans: true },
+    { key: "d", text: "d. Để một chủ trương có thể đi nhanh vào cuộc sống cần xuất phát từ lợi ích của nhân dân, phát huy vai trò chủ động, sáng tạo của nhân dân.", ans: true }
+  ], explain: "a) Sai vì đường lối đổi mới do Đại hội VI (12/1986) đề ra. b) Sai vì chính sách này được nhân dân hưởng ứng rộng rãi. c, d đúng." },
+
+  { id: 12, topic: "Đề minh họa 3 • Câu 4", text: "Đọc đoạn tư liệu sau đây:\n“Đổi mới toàn diện, đồng bộ và triệt để nhưng phải có bước đi, hình thức và cách làm phù hợp. Đổi mới là cuộc cách mạng sâu sắc trên tất cả các lĩnh vực của đời sống xã hội. Trên từng lĩnh vực, nội dung đổi mới cũng bao gồm nhiều mặt: từ đổi mới quan niệm đến đổi mới cơ chế, chính sách, tổ chức, cán bộ, phong cách và lề lối làm việc. Đồng thời trong mỗi bước đi lại phải xác định đúng khâu then chốt để tập trung sức giải quyết, làm cơ sở cho việc đổi mới các khâu và lĩnh vực khác. Tập trung sức làm tốt vấn đề đổi mới kinh tế, đáp ứng đòi hỏi cấp bách của nhân dân về đời sống, việc làm và nhu cầu xã hội khác, coi đó là điều kiện quan trọng để tiến hành thắng lợi đổi mới trong lĩnh vực chính trị. Đồng thời với đổi mới kinh tế, Đảng ta đã từng bước đổi mới tổ chức và phương thức hoạt động của hệ thống chính trị, phát huy ngày càng tốt quyền làm chủ và năng lực sáng tạo của nhân dân trên các lĩnh vực chính trị, kinh tế, văn hóa, xã hội”.\n(Lê Mậu Hãn (chủ biên): Đại cương Lịch sử Việt Nam, tập 3, NXB Giáo dục, 2000, tr.314).", items: [
+    { key: "a", text: "a. Trong mỗi lĩnh vực đổi mới cần xác định và tập trung cho khâu then chốt.", ans: true },
+    { key: "b", text: "b. Công cuộc đổi mới ở Việt Nam (từ năm 1986) bắt đầu từ lĩnh vực chính trị.", ans: false },
+    { key: "c", text: "c. Đổi mới toàn diện và đồng bộ nhưng trọng tâm là đổi mới kinh tế.", ans: true },
+    { key: "d", text: "d. Công cuộc đổi mới ở Việt Nam (từ năm 1986) thực chất là một cuộc cải cách xã hội.", ans: true }
+  ], explain: "b) Sai vì công cuộc đổi mới bắt đầu và lấy trọng tâm là đổi mới kinh tế, làm điều kiện để đổi mới chính trị. a, c, d đúng." }
+];
+
+const STORAGE_KEY = "ls12_12a4_v1";
+const TOTAL_Q = PART1.length + PART2.length;
+
+let state = {
+  mode: "study",
+  submitted: false,
+  showAll: false,
+  filter: "all",
+  search: "",
+  studentName: "THÀNH VIÊN 12A4",
+  secondsLeft: 3600,
+  p1: {},
+  p2: {},
+  flags: {}
+};
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) state = { ...state, ...JSON.parse(raw) };
+  } catch (e) {}
+  document.getElementById("studentName").value = state.studentName || "THÀNH VIÊN 12A4";
+}
+
+function saveState() {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+}
+
+function isP1Done(q) { return !!state.p1[q.id]; }
+function isP1Correct(q) { return state.p1[q.id] === q.ans; }
+
+function isP2Done(q) {
+  const ansObj = state.p2[q.id] || {};
+  return q.items.every((_, idx) => typeof ansObj[idx] === "boolean");
+}
+function isP2Correct(q) {
+  const ansObj = state.p2[q.id] || {};
+  return q.items.every((it, idx) => ansObj[idx] === it.ans);
+}
+
+function shouldReveal(type, q) {
+  if (state.showAll) return true;
+  if (state.mode === "exam") return state.submitted;
+  return type === "p1" ? isP1Done(q) : isP2Done(q);
+}
+
+function escapeHtml(str) {
+  return String(str)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+function updateStatsAndNav() {
+  let done = 0, correct = 0, flagCount = 0;
+  const nav1 = document.getElementById("navPart1");
+  const nav2 = document.getElementById("navPart2");
+  nav1.innerHTML = "";
+  nav2.innerHTML = "";
+
+  PART1.forEach(q => {
+    const d = isP1Done(q);
+    if (d) done++;
+    const fl = !!state.flags["p1-" + q.id];
+    if (fl) flagCount++;
+    let cls = "nav-dot";
+    if (fl) cls += " flagged";
+    if (d) {
+      if (shouldReveal("p1", q)) {
+        if (isP1Correct(q)) { cls += " correct"; correct++; }
+        else cls += " wrong";
+      } else cls += " done";
+    }
+    const btn = document.createElement("button");
+    btn.className = cls;
+    btn.textContent = q.id;
+    btn.onclick = () => scrollToQuestion("p1-" + q.id);
+    nav1.appendChild(btn);
+  });
+
+  PART2.forEach(q => {
+    const d = isP2Done(q);
+    if (d) done++;
+    const fl = !!state.flags["p2-" + q.id];
+    if (fl) flagCount++;
+    let cls = "nav-dot";
+    if (fl) cls += " flagged";
+    if (d) {
+      if (shouldReveal("p2", q)) {
+        if (isP2Correct(q)) { cls += " correct"; correct++; }
+        else cls += " wrong";
+      } else cls += " done";
+    }
+    const btn = document.createElement("button");
+    btn.className = cls;
+    btn.textContent = q.id;
+    btn.onclick = () => scrollToQuestion("p2-" + q.id);
+    nav2.appendChild(btn);
+  });
+
+  const pct = Math.round((done / TOTAL_Q) * 100);
+  document.getElementById("legTotal").textContent = TOTAL_Q;
+  document.getElementById("legDone").textContent = done;
+  document.getElementById("legFlag").textContent = flagCount;
+  document.getElementById("doneCounter").textContent = `${done}/${TOTAL_Q} câu`;
+  document.getElementById("progFill").style.width = `${pct}%`;
+  document.getElementById("progPct").textContent = `${pct}%`;
+
+  const banner = document.getElementById("resultBanner");
+  if (state.submitted) {
+    const p1Ok = PART1.filter(q => isP1Correct(q)).length;
+    let p2ItemsOk = 0;
+    PART2.forEach(q => {
+      const a = state.p2[q.id] || {};
+      q.items.forEach((it, idx) => { if (a[idx] === it.ans) p2ItemsOk++; });
+    });
+    document.getElementById("resultScoreText").textContent = `Kết quả: Trắc nghiệm đúng ${p1Ok}/74 câu • Đúng/Sai đúng ${p2ItemsOk}/48 ý`;
+    document.getElementById("resultSubText").textContent = `Tổng số câu đúng trọn vẹn: ${correct}/${TOTAL_Q} câu`;
+    banner.classList.add("show");
+  } else {
+    banner.classList.remove("show");
+  }
+}
+
+function scrollToQuestion(domId) {
+  let el = document.getElementById(domId);
+  if (!el) {
+    setFilter("all");
+    setTimeout(() => {
+      const target = document.getElementById(domId);
+      if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+    }, 50);
+  } else {
+    el.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+}
+
+function matchFilterAndSearch(type, q) {
+  if (state.filter === "part1" && type !== "p1") return false;
+  if (state.filter === "part2" && type !== "p2") return false;
+  const done = type === "p1" ? isP1Done(q) : isP2Done(q);
+  const ok = type === "p1" ? isP1Correct(q) : isP2Correct(q);
+  if (state.filter === "todo" && done) return false;
+  if (state.filter === "wrong" && (!done || ok)) return false;
+  if (state.filter === "flagged" && !state.flags[type + "-" + q.id]) return false;
+
+  const kw = state.search.trim().toLowerCase();
+  if (!kw) return true;
+  if (("câu " + q.id).includes(kw) || String(q.id) === kw) return true;
+  if (q.text.toLowerCase().includes(kw) || (q.topic || "").toLowerCase().includes(kw)) return true;
+  if (type === "p1") return Object.values(q.options).some(v => v.toLowerCase().includes(kw));
+  return q.items.some(it => it.text.toLowerCase().includes(kw));
+}
+
+function renderQuestions() {
+  const list = document.getElementById("questionList");
+  list.innerHTML = "";
+  let count = 0;
+
+  PART1.forEach(q => {
+    if (!matchFilterAndSearch("p1", q)) return;
+    count++;
+    const reveal = shouldReveal("p1", q);
+    const chosen = state.p1[q.id];
+    const flagged = !!state.flags["p1-" + q.id];
+
+    const card = document.createElement("article");
+    card.className = "q-card";
+    card.id = "p1-" + q.id;
+    card.innerHTML = `
+      <div class="q-top">
+        <div class="q-num-circle">${q.id}</div>
+        <div class="q-body">
+          <div class="q-meta">Phần I – Trắc nghiệm • ${escapeHtml(q.topic)}</div>
+          <div class="q-text">${escapeHtml(q.text)}</div>
+        </div>
+        <button class="bookmark-btn ${flagged ? "active" : ""}" onclick="toggleFlag('p1-${q.id}')" title="Đánh dấu câu hỏi">
+          ${flagged ? "★" : "☆"}
+        </button>
+      </div>
+      <div class="opts-wrap">
+        ${["A", "B", "C", "D"].map(k => {
+          let cls = "opt-item";
+          if (reveal) {
+            if (k === q.ans) cls += " correct";
+            else if (chosen === k) cls += " wrong";
+          } else if (chosen === k) cls += " selected";
+          return `<button class="${cls}" onclick="selectP1(${q.id}, '${k}')">
+            <span class="opt-letter">${k}</span>
+            <span>${escapeHtml(q.options[k])}</span>
+          </button>`;
+        }).join("")}
+      </div>
+      <div class="explain-box ${reveal ? "show" : ""}">
+        <strong>Đáp án đúng: ${q.ans}</strong> — ${escapeHtml(q.explain)}
+      </div>
+    `;
+    list.appendChild(card);
+  });
+
+  PART2.forEach(q => {
+    if (!matchFilterAndSearch("p2", q)) return;
+    count++;
+    const reveal = shouldReveal("p2", q);
+    const ansObj = state.p2[q.id] || {};
+    const flagged = !!state.flags["p2-" + q.id];
+
+    const card = document.createElement("article");
+    card.className = "q-card";
+    card.id = "p2-" + q.id;
+    card.innerHTML = `
+      <div class="q-top">
+        <div class="q-num-circle p2">${q.id}</div>
+        <div class="q-body">
+          <div class="q-meta">Phần II – Đúng / Sai • ${escapeHtml(q.topic)}</div>
+          <div class="q-text">${escapeHtml(q.text)}</div>
+        </div>
+        <button class="bookmark-btn ${flagged ? "active" : ""}" onclick="toggleFlag('p2-${q.id}')" title="Đánh dấu câu hỏi">
+          ${flagged ? "★" : "☆"}
+        </button>
+      </div>
+      ${q.media ? `<div class="q-media">${MEDIA[q.media]}</div>` : ""}
+      <div class="tf-table-wrap">
+        <table class="tf-table">
+          <thead>
+            <tr>
+              <th>Mệnh đề</th>
+              <th>Đúng</th>
+              <th>Sai</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${q.items.map((it, idx) => {
+              const val = ansObj[idx];
+              let rCls = "";
+              if (reveal) {
+                if (val === it.ans) rCls = "row-correct";
+                else if (typeof val === "boolean") rCls = "row-wrong";
+              }
+              const tCls = "tf-radio " + (reveal ? (it.ans === true ? "ans-true" : "") : (val === true ? "selected" : ""));
+              const fCls = "tf-radio " + (reveal ? (it.ans === false ? "ans-false" : "") : (val === false ? "selected" : ""));
+              return `<tr class="${rCls}">
+                <td>${escapeHtml(it.text)}</td>
+                <td class="tf-cell"><button class="${tCls}" onclick="selectP2(${q.id}, ${idx}, true)" aria-label="Đúng"></button></td>
+                <td class="tf-cell"><button class="${fCls}" onclick="selectP2(${q.id}, ${idx}, false)" aria-label="Sai"></button></td>
+              </tr>`;
+            }).join("")}
+          </tbody>
+        </table>
+      </div>
+      <div class="explain-box ${reveal ? "show" : ""}">
+        <strong>Đáp án: ${q.items.map(it => `${it.key}) ${it.ans ? "Đúng" : "Sai"}`).join(" | ")}</strong><br>${escapeHtml(q.explain)}
+      </div>
+    `;
+    list.appendChild(card);
+  });
+
+  if (count === 0) {
+    list.innerHTML = `<div class="q-card" style="text-align:center;color:var(--text-muted);padding:40px;">Không tìm thấy câu hỏi phù hợp.</div>`;
+  }
+  updateStatsAndNav();
+}
+
+window.selectP1 = function(id, key) {
+  if (state.mode === "exam" && state.submitted) return;
+  state.p1[id] = key;
+  saveState();
+  renderQuestions();
+};
+
+window.selectP2 = function(id, idx, val) {
+  if (state.mode === "exam" && state.submitted) return;
+  if (!state.p2[id]) state.p2[id] = {};
+  state.p2[id][idx] = val;
+  saveState();
+  renderQuestions();
+};
+
+window.toggleFlag = function(key) {
+  state.flags[key] = !state.flags[key];
+  saveState();
+  renderQuestions();
+};
+
+window.setFilter = function(f) {
+  state.filter = f;
+  document.querySelectorAll("#filterTabs .tool-btn").forEach(b => {
+    b.classList.toggle("active", b.dataset.filter === f);
+  });
+  renderQuestions();
+};
+
+function syncModeButtons() {
+  document.getElementById("btnModeStudy").classList.toggle("active", state.mode === "study");
+  document.getElementById("btnModeExam").classList.toggle("active", state.mode === "exam");
+  document.getElementById("btnShowAll").classList.toggle("active", state.showAll);
+  document.getElementById("btnShowAll").textContent = state.showAll ? "Ẩn đáp án" : "Hiện tất cả đáp án";
+}
+
+document.getElementById("btnModeStudy").onclick = () => {
+  state.mode = "study"; state.submitted = false; syncModeButtons(); saveState(); renderQuestions();
+};
+document.getElementById("btnModeExam").onclick = () => {
+  state.mode = "exam"; state.submitted = false; state.showAll = false; syncModeButtons(); saveState(); renderQuestions();
+};
+document.getElementById("btnShowAll").onclick = () => {
+  state.showAll = !state.showAll; syncModeButtons(); saveState(); renderQuestions();
+};
+document.getElementById("btnSubmit").onclick = () => {
+  state.submitted = true;
+  saveState();
+  renderQuestions();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+};
+document.getElementById("btnReset").onclick = () => {
+  if (!confirm("Xóa toàn bộ đáp án đã chọn để làm lại từ đầu?")) return;
+  state.p1 = {}; state.p2 = {}; state.submitted = false; state.showAll = false; state.secondsLeft = 3600;
+  syncModeButtons(); saveState(); renderQuestions();
+};
+document.getElementById("studentName").oninput = (e) => {
+  state.studentName = e.target.value; saveState();
+};
+document.querySelectorAll("#filterTabs .tool-btn").forEach(b => {
+  b.onclick = () => setFilter(b.dataset.filter);
+});
+document.getElementById("searchInput").oninput = (e) => {
+  state.search = e.target.value; renderQuestions();
+};
+
+function renderTimer() {
+  const m = String(Math.floor(state.secondsLeft / 60)).padStart(2, "0");
+  const s = String(state.secondsLeft % 60).padStart(2, "0");
+  document.getElementById("timerVal").textContent = `${m}:${s}`;
+}
+setInterval(() => {
+  if (!state.submitted && state.secondsLeft > 0) {
+    state.secondsLeft--;
+    renderTimer();
+  }
+}, 1000);
+
+loadState();
+renderTimer();
+syncModeButtons();
+setFilter(state.filter || "all");
+  </script>
+</body>
+</html>
